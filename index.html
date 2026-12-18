@@ -5,50 +5,74 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cat messenger</title>
 <meta name="description" content="Send little notes through a cat. One person is the cat, the other pets it to read the note.">
+<meta name="theme-color" content="#efc48c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1611" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z' fill='%23151012'/%3E%3Ccircle cx='23' cy='36' r='6' fill='%23e3962f'/%3E%3Ccircle cx='41' cy='36' r='6' fill='%23e3962f'/%3E%3Ccircle cx='23' cy='36' r='3.5' fill='%23120d0b'/%3E%3Ccircle cx='41' cy='36' r='3.5' fill='%23120d0b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#efc48c,#1e1611);--bg2:light-dark(#f4d2a2,#2a1f17);--ink:light-dark(#2b1c12,#f6e7d3);--mute:light-dark(#6e4f34,#c4a585);
-  --pop:light-dark(#c9651f,#f0a04b);--mint:light-dark(#3f8f6b,#7fd3ad);--line:light-dark(#2b1c1224,#f6e7d324);--card:light-dark(#fff6e8,#33261c);--heart:#e8556d}
+  --bg:light-dark(#efc48c,#1e1611);--bg2:light-dark(#f6d6a8,#4a3627);--ink:light-dark(#2b1c12,#f6e7d3);--mute:light-dark(#6e4f34,#c9ab8b);
+  --pop:light-dark(#c25e1a,#f0a04b);--pop-ink:light-dark(#fff,#2b1c12);--mint:light-dark(#3f8f6b,#7fd3ad);--line:light-dark(#2b1c1224,#f6e7d326);
+  --card:light-dark(#fff6e8,#33261c);--heart:#e8556d;--speck:light-dark(#9a6a3a17,#f6e7d30d);--shadow:light-dark(#7a4a1a24,#0006)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(circle at 20% 30%,#9a6a3a14 0 1px,transparent 1.5px) 0 0/23px 23px,radial-gradient(circle at 70% 80%,#9a6a3a12 0 1px,transparent 1.5px) 0 0/31px 31px,var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
-  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
-h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0 0 10px}
-h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(24px,4vw,30px)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 20% 30%,var(--speck) 0 1px,transparent 1.5px) 0 0/23px 23px,radial-gradient(circle at 70% 80%,var(--speck) 0 1px,transparent 1.5px) 0 0/31px 31px,var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,42px)}h2{font-size:clamp(22px,4vw,28px)}
 p{margin:0 0 12px}
-.wrap{max-width:980px;margin:0 auto;padding:18px max(16px,4vw) 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-header a{color:inherit;text-decoration:none}
-.dot{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}.dot[hidden]{display:none}
-.dot i{width:9px;height:9px;border-radius:50%;background:#bbb}.dot.on i{background:var(--mint)}
-button{font:800 16px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;background:var(--pop);color:#fff}
-button.soft{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-button.link{background:none;color:var(--mute);text-decoration:underline;padding:8px 4px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:14px max(16px,4vw) 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+header a{display:flex;align-items:center;gap:10px;text-decoration:none}
+header h1{margin:0}
+.logo{width:clamp(34px,6vw,44px);height:auto;flex:none}
+.logo path{stroke:light-dark(transparent,#f6e7d399);stroke-width:2.5;stroke-linejoin:round}
+.dot{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:4px 12px 4px 10px;white-space:nowrap}
+.dot[hidden]{display:none}
+.dot i{width:9px;height:9px;border-radius:50%;background:#c9a27a}.dot.on i{background:var(--mint)}
+.dot.off i{animation:blink 1.2s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}
+button,.btn{font:800 16px Nunito,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;background:var(--pop);color:var(--pop-ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s,filter .12s;box-shadow:0 3px 0 light-dark(#8a3f0e,#a8652a)}
+button:active,.btn:active{transform:translateY(2px);box-shadow:0 1px 0 light-dark(#8a3f0e,#a8652a)}
+button:hover:not(:disabled),.btn:hover{filter:brightness(1.06)}
+button.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+button.link{background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:0;font-weight:600;box-shadow:none}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
-input,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
-textarea{min-height:96px;resize:vertical}
-label{font-weight:800;display:block;margin:14px 0 6px}
-.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:start}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px light-dark(#7a4a1a22,#0004)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,.stage:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+input,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:light-dark(#fff,#2a1f17);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{border-color:var(--pop);outline:0}
+textarea{min-height:100px;resize:vertical;display:block}
+label,.label{font-weight:800;display:block;margin:14px 0 6px}
+.card>label:first-child,.card>.label:first-child{margin-top:0}
+.count{float:right;font-weight:600;font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3.5vw,40px);align-items:start}
+.col{display:flex;flex-direction:column;gap:18px}
+@media(max-width:760px){.grid{display:flex;flex-direction:column;align-items:stretch;gap:18px}.col{display:contents}
+  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 10px 30px var(--shadow)}
+.card h2:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:8px 14px;min-height:42px;font-weight:600}
+.chips button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:8px 14px;min-height:42px;font-weight:600;box-shadow:none}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.coat{width:42px;height:42px;padding:0;border-radius:50%;border:3px solid var(--line)}
-.coat.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
-.stage{position:relative;display:grid;place-items:center;min-height:min(70vh,520px);border-radius:28px;overflow:hidden;
-  background:radial-gradient(circle at 30% 20%,#9a6a3a1c 0 1px,transparent 1.6px) 0 0/19px 19px,radial-gradient(circle at 60% 70%,#9a6a3a16 0 1px,transparent 1.6px) 0 0/27px 27px,var(--bg2);touch-action:none;user-select:none;-webkit-user-select:none}
-.stage svg.cat{width:min(86%,380px);height:auto;cursor:grab;overflow:visible}
-.stage{padding:16px 12px}.stage.small{min-height:280px}.stage.small svg.cat{width:min(62%,230px)}
-.bubble{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:18px;padding:10px 16px;font-weight:800;box-shadow:0 6px 18px #0002;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
-.bubble:after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--card);border-bottom:0}
-.hearts{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px}
-.hearts b{width:22px;height:20px;background:var(--line);clip-path:path("M11 19 C-6 8 2 -3 11 5 C20 -3 28 8 11 19Z");transition:background .2s}
-.hearts b.on{background:var(--heart)}
-.fx{position:absolute;pointer-events:none;font:800 18px Fredoka,sans-serif;color:var(--heart);animation:up 1.1s ease-out forwards}
+.coat{width:44px;height:44px;padding:0!important;border-radius:50%!important;border:3px solid var(--line)!important}
+.coat.on{border-color:var(--ink)!important;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)!important}
+.stage{position:relative;display:grid;place-items:center;min-height:min(66vh,520px);border-radius:28px;overflow:hidden;padding:52px 12px 48px;
+  background:radial-gradient(ellipse at 50% 60%,light-dark(#fff3,#f6c48c1f),transparent 65%),radial-gradient(circle at 30% 20%,var(--speck) 0 1px,transparent 1.6px) 0 0/19px 19px,radial-gradient(circle at 60% 70%,var(--speck) 0 1px,transparent 1.6px) 0 0/27px 27px,var(--bg2);
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 0 0 2px var(--line)}
+.scene{display:contents}
+.stage svg.cat{width:min(86%,370px);height:auto;cursor:grab;overflow:visible;touch-action:none;color:var(--ink)}
+.stage svg.cat:active{cursor:grabbing}
+.stage.small{min-height:260px;padding:24px 12px}.stage.small svg.cat{width:min(58%,220px)}
+@media(max-width:760px){.stage{min-height:min(58vh,480px)}.stage.small{min-height:220px}.stage.small svg.cat{width:min(52%,190px)}}
+.bubble{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 16px;font-weight:800;box-shadow:0 6px 18px #0002;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;z-index:1}
+.bubble:after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--card);border-bottom:0}
+.hearts{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.hearts b{width:22px;height:20px;background:light-dark(#9a6a3a45,#f6e7d338);clip-path:path("M11 19 C-6 8 2 -3 11 5 C20 -3 28 8 11 19Z");transition:background .2s,transform .2s}
+.hearts b.on{background:var(--heart);transform:scale(1.12)}
+.fx{position:absolute;pointer-events:none;font:600 20px Fredoka,sans-serif;color:var(--heart);animation:up 1.1s ease-out forwards;z-index:2;white-space:nowrap;text-shadow:0 1px 0 var(--bg2)}
 .fx.h{width:18px;height:16px;background:var(--heart);clip-path:path("M9 15 C-5 6 2 -3 9 4 C16 -3 23 6 9 15Z")}
 @keyframes up{to{transform:translateY(-90px) scale(1.3);opacity:0}}
 .tail{transform-origin:168px 426px;animation:sway 2.8s ease-in-out infinite}
@@ -57,42 +81,60 @@ label{font-weight:800;display:block;margin:14px 0 6px}
 @keyframes purr{50%{transform:translate(.6px,.4px)}}
 .cat.wiggle .head{animation:tilt 1.6s ease-in-out infinite;transform-origin:200px 230px}
 @keyframes tilt{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
-.note{position:relative;background:#fffaf0;color:#2b1c12;border-radius:6px 22px 22px 22px;padding:22px 22px 18px;box-shadow:0 14px 34px #0003;animation:pop .35s ease-out}
-.note .from{font:600 14px Fredoka,sans-serif;color:#a4521a}
-.note .msg{font:500 clamp(22px,4.5vw,30px)/1.25 Fredoka,sans-serif;margin:6px 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
-.note small{color:#7a5a3e}
-@keyframes pop{from{transform:translateY(18px) scale(.96);opacity:0}}
-ul{list-style:none;margin:0;padding:0}
-li{padding:12px 0;border-bottom:1px solid var(--line)}
-li .t{overflow-wrap:anywhere;white-space:pre-wrap}
-li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.st{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-top:4px;background:var(--line)}
-.st.read{background:light-dark(#d7f5ec,#1f4a40);color:light-dark(#1d7a63,#8ff0d4)}
-.st.purr{background:light-dark(#ffd9df,#5a2533);color:light-dark(#b8223f,#ff9fb0)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.linkbox{display:flex;gap:8px;margin-top:6px}
-.linkbox input{font-size:14px}
-.mute{color:var(--mute)}
-.fine{font-size:13px;color:var(--mute);margin-top:22px}
-.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:5;max-width:calc(100% - 32px);text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
 .cat .ear{transform-box:fill-box;transform-origin:50% 100%}
 .cat.headpat .ear.l{animation:earl .3s ease-in-out 3}.cat.headpat .ear.r{animation:earr .3s ease-in-out 3}
 @keyframes earl{50%{transform:rotate(-14deg) translateY(4px)}}@keyframes earr{50%{transform:rotate(14deg) translateY(4px)}}
 .cat.headpat .head{animation:nuzzle .7s ease-in-out infinite;transform-origin:200px 250px}
 @keyframes nuzzle{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translate(-2px,4px)}}
 .stage svg .head{cursor:pointer}
-@media(prefers-reduced-motion:reduce){.tail,.cat.purr,.cat.wiggle .head,.cat.headpat .head,.cat.headpat .ear,.fx,.note{animation:none}}
+.note{position:relative;background:#fffaf0;color:#2b1c12;border-radius:6px 22px 22px 22px;padding:22px 22px 18px;box-shadow:0 14px 34px #0003}
+.note.pop{animation:pop .35s ease-out}
+.note:before{content:"";position:absolute;top:0;left:22px;right:22px;height:5px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(90deg,#e8556d 0 14px,transparent 14px 22px);opacity:.55}
+.note .from{font:600 14px Fredoka,sans-serif;color:#a4521a}
+.note .msg{font:500 clamp(22px,4.5vw,30px)/1.25 Fredoka,sans-serif;margin:6px 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.note small{color:#7a5a3e}
+.note button.soft{background:#fff;color:#2b1c12;border-color:#2b1c1222}
+@keyframes pop{from{transform:translateY(18px) scale(.96);opacity:0}}
+ul{list-style:none;margin:0;padding:0}
+.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+li .t{overflow-wrap:anywhere;white-space:pre-wrap}
+li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.st{display:inline-flex;align-items:center;gap:4px;font:800 13px Nunito,sans-serif;border-radius:999px;padding:2px 10px;margin-top:6px;background:var(--line);color:var(--ink);min-height:0;box-shadow:none}
+.st.read{background:light-dark(#d7f5ec,#1f4a40);color:light-dark(#1d7a63,#8ff0d4)}
+.st.purr{background:light-dark(#ffd9df,#5a2533);color:light-dark(#b8223f,#ff9fb0)}
+button.st.fail{background:light-dark(#ffe2c4,#5a3519);color:light-dark(#9a3f0a,#ffc38a);cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.linkbox{display:flex;gap:8px;margin-top:6px}
+.linkbox input{font-size:14px;color:var(--mute)}
+.linkbox button{flex:none}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.fine{font-size:13px;color:var(--mute);margin-top:28px;max-width:70ch}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--mint)}
+.notice{background:light-dark(#fff1d6,#3d2c1c);border:2px dashed light-dark(#c9651f66,#f0a04b55);border-radius:16px;padding:12px 14px;font-size:14px}
+.empty{color:var(--mute);padding:10px 0}
+.rooms li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rooms li:last-child{border-bottom:0}
+.rooms a{flex:1;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px}
+.rooms a small{display:block;font-weight:600}
+.rooms .mini{width:34px;height:34px;flex:none}
+.rooms button.link{font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:5;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 30px #0004}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.center{text-align:center}
+.narrow{max-width:520px;margin:20px auto}
+@media(prefers-reduced-motion:reduce){*,.tail,.cat.purr,.cat.wiggle .head,.cat.headpat .head,.cat.headpat .ear,.fx,.note,.dot.off i{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a href="#" id="home"><h1>Cat messenger</h1></a>
-    <span class="dot" id="conn" hidden><i></i><span>Connecting…</span></span>
+    <a href="#" id="home" aria-label="Cat messenger home"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z" fill="#151012"/><circle cx="23" cy="36" r="6" fill="#e3962f"/><circle cx="41" cy="36" r="6" fill="#e3962f"/><circle cx="23" cy="36" r="3.5" fill="#120d0b"/><circle cx="41" cy="36" r="3.5" fill="#120d0b"/><circle cx="25" cy="34" r="1.3" fill="#fff"/><circle cx="43" cy="34" r="1.3" fill="#fff"/></svg><h1>Cat messenger</h1></a>
+    <span class="dot" id="conn" hidden role="status"><i></i><span>Connecting…</span></span>
   </header>
   <main id="app"><p class="mute">Loading…</p></main>
-  <p class="fine">Notes travel through <a href="https://ntfy.sh" target="_blank" rel="noopener" style="color:inherit">ntfy.sh</a>, a free public relay, and are kept there for about 12 hours. Anyone with your secret link could read them, so keep it to cute stuff, not passwords.</p>
+  <p class="fine" id="fine"></p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -102,14 +144,65 @@ li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 const RELAY="https://ntfy.sh";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem("catmsg-"+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("catmsg-"+k,JSON.stringify(v))}catch{}}};
+const LS={get(k,d){try{const v=localStorage.getItem("catmsg-"+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("catmsg-"+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("catmsg-"+k)}catch{}}};
 const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const uid=(n=12)=>{const a="abcdefghijkmnpqrstuvwxyz23456789",b=new Uint8Array(n);crypto.getRandomValues(b);return [...b].map(x=>a[x%a.length]).join("")};
 const time=t=>{const d=new Date(t),now=new Date();return d.toDateString()===now.toDateString()?d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):d.toLocaleDateString([],{month:"short",day:"numeric"})+", "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})};
+const fresh=at=>Math.abs(Date.now()-at)<2*60*1000;   // only announce things that just happened
+const cleanName=n=>typeof n==="string"?n.replace(/\s+/g," ").trim().slice(0,20):"";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),3200)}
 
 const COATS={black:["#151012","#4b3628"],ginger:["#e58a3a","#9a4f1c"],grey:["#7d828e","#454955"],cream:["#ecd3ad","#a7855a"],white:["#f8f3ea","#b9a58a"]};
 const MOODS={happy:"Happy",loving:"Loving",sleepy:"Sleepy",hungry:"Hungry",grumpy:"Grumpy"};
+const SOUNDS=["mrrp!","prrr","mew!","purr"];
+
+/* ---------- crypto: locked notes + only the cat can send as the cat ---------- */
+const te=new TextEncoder(),td=new TextDecoder();
+const b64e=buf=>{const a=new Uint8Array(buf);let s="";for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode(...a.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const b64d=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
+const sha=async s=>new Uint8Array(await crypto.subtle.digest("SHA-256",typeof s==="string"?te.encode(s):s));
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,"0")).join("");
+const EC={name:"ECDSA",namedCurve:"P-256"},SIG={name:"ECDSA",hash:"SHA-256"};
+const fpOf=async pk=>b64e(await sha("pk|"+pk)).slice(0,22);
+const pubCache=new Map();
+const pubKey=pk=>{if(!pubCache.has(pk)){const [x,y]=pk.split(".");pubCache.set(pk,crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x,y,ext:true},EC,false,["verify"]))}return pubCache.get(pk)};
+const canLock=()=>!!(window.isSecureContext&&crypto.subtle);
+
+async function newRoom(){
+  const s=b64e(crypto.getRandomValues(new Uint8Array(16)));
+  const kp=await crypto.subtle.generateKey(EC,true,["sign","verify"]);
+  const j=await crypto.subtle.exportKey("jwk",kp.privateKey);
+  return `${s}/cat/${j.d}.${j.x}.${j.y}`;
+}
+// Turns the part after # into a room, or explains why it can't.
+async function openRoom(h){
+  let m=h.match(/^([a-z0-9]{12,40})\/(cat|pet)$/);
+  if(m)return {v:1,id:m[1],role:m[2],topic:"catmsg-"+m[1],store:"room-"+m[1],catH:m[1]+"/cat",petH:m[1]+"/pet"};
+  m=h.match(/^([A-Za-z0-9_-]{22})\/(cat|pet)(?:\/([A-Za-z0-9_.-]*))?$/);
+  if(!m)return {bad:"This link looks broken or cut off. Ask for it again, or make your own cat."};
+  const [,s,role,k=""]=m;
+  if(!canLock())return {bad:"This page needs a secure (https) connection to unlock notes. Open the link exactly as it was sent."};
+  const r={v:2,id:s,role,store:`room-${role}-${s}`};
+  r.topic="cm-"+hex(await sha("topic|"+s)).slice(0,32);
+  r.key=await crypto.subtle.importKey("raw",await sha("key|"+s),"AES-GCM",false,["encrypt","decrypt"]);
+  if(role==="cat"){
+    const [d,x,y]=k.split(".");
+    if(!d||!x||!y)return {bad:"This is the cat's private page, but the link is missing its secret part. If you're the cat, open the full link you saved. If a friend sent it, ask them for the pet link instead."};
+    try{
+      r.priv=await crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",d,x,y,ext:true},EC,false,["sign"]);
+      r.pk=x+"."+y;
+      const t=te.encode("check");
+      if(!await crypto.subtle.verify(SIG,await pubKey(r.pk),await crypto.subtle.sign(SIG,r.priv,t),t))throw 0;
+    }catch{return {bad:"This cat link is damaged, so it can't send notes. Open the full link you saved."}}
+    r.fp=await fpOf(r.pk);
+  }else{
+    if(!/^[A-Za-z0-9_-]{22}$/.test(k))return {bad:"This pet link is cut off at the end. Ask your friend to send it again."};
+    r.fp=k;
+  }
+  r.catH=role==="cat"?h:null;r.petH=`${s}/pet/${r.fp}`;
+  return r;
+}
 
 /* ---------- the cat drawing (flat silhouette style) ---------- */
 function cat({coat="black",mood="happy",letter=false,eyes=null,blush:bl=false}={}){
@@ -150,240 +243,353 @@ function cat({coat="black",mood="happy",letter=false,eyes=null,blush:bl=false}={
 }
 
 /* ---------- relay (ntfy.sh) ---------- */
-const R={code:null,role:null,es:null,poll:null,live:false,onmsg:null};
-const topic=()=>"catmsg-"+R.code;
+let R=null;          // the open room
+async function seal(inner){
+  if(R.v===1)return JSON.stringify({v:1,...inner});
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},R.key,te.encode(JSON.stringify(inner))));
+  const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);
+  const env={v:2,c:b64e(all)};
+  if(R.priv){env.pk=R.pk;env.sig=b64e(await crypto.subtle.sign(SIG,R.priv,te.encode(env.c)))}
+  return JSON.stringify(env);
+}
+// -> {p, fromCat} or null. fromCat = signed with the cat's key (legacy rooms can't tell).
+async function unseal(raw){
+  let e;try{e=JSON.parse(raw)}catch{return null}
+  if(!e||typeof e!=="object")return null;
+  if(R.v===1)return e.v===1&&typeof e.id==="string"?{p:e,fromCat:true}:null;
+  if(e.v!==2||typeof e.c!=="string"||e.c.length>8000)return null;
+  let p;
+  try{const b=b64d(e.c);p=JSON.parse(td.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},R.key,b.slice(12))))}catch{return null}
+  if(!p||typeof p!=="object"||typeof p.id!=="string"||p.id.length>40)return null;
+  let fromCat=false;
+  if(typeof e.pk==="string"&&typeof e.sig==="string"&&e.pk.length<200&&await fpOf(e.pk)===R.fp){
+    try{fromCat=await crypto.subtle.verify(SIG,await pubKey(e.pk),b64d(e.sig),te.encode(e.c))}catch{}
+  }
+  return {p,fromCat};
+}
 async function send(payload){
-  const body=JSON.stringify({v:1,...payload,at:Date.now()});
+  if(!R)return false;
+  const room=R,body=await seal({...payload,at:Date.now()});
   for(let i=0;i<3;i++){
-    try{const r=await fetch(`${RELAY}/${topic()}`,{method:"POST",body});if(r.ok)return true;if(r.status===429){await new Promise(s=>setTimeout(s,2500));continue}}catch{}
-    await new Promise(s=>setTimeout(s,1200*(i+1)));
+    if(room!==R)return false;
+    try{const r=await fetch(`${RELAY}/${room.topic}`,{method:"POST",body});if(r.ok)return true;if(r.status===429){await sleep(3000);continue}}catch{}
+    await sleep(1200*(i+1));
   }
   return false;
 }
-function handle(raw){
-  let p;try{p=JSON.parse(raw)}catch{return}
-  if(!p||p.v!==1||typeof p.id!=="string")return;
-  R.onmsg?.(p);
+const seen=new Set();
+function handle(nid,raw){
+  if(!R||typeof raw!=="string")return;
+  if(nid){if(seen.has(nid))return;seen.add(nid)}
+  const room=R;
+  room.q=(room.q||Promise.resolve()).then(async()=>{
+    const r=await unseal(raw);if(!r||room!==R)return;
+    const p=r.p;p.at=Math.min(Number(p.at)||Date.now(),Date.now());
+    try{room.onmsg?.(p,r.fromCat)}catch(err){console.error(err)}
+  });
 }
-function setLive(on){R.live=on;const c=$("conn");c.hidden=false;c.classList.toggle("on",on);c.querySelector("span").textContent=on?"Connected":"Reconnecting…"}
+function setLive(on){if(!R)return;const c=$("conn");c.hidden=false;c.classList.toggle("on",on);c.classList.toggle("off",!on);c.querySelector("span").textContent=on?"Connected":"Reconnecting…";if(on&&!R.live)R.flush?.();R.live=on}
+async function poll(){
+  const room=R;if(!room)return;
+  try{const r=await fetch(`${RELAY}/${room.topic}/json?poll=1&since=12h`);if(room!==R)return;
+    if(!r.ok)throw 0;
+    for(const line of (await r.text()).split("\n"))if(line.trim()){try{const d=JSON.parse(line);if(d.event==="message"||d.message)handle(d.id,d.message)}catch{}}
+    setLive(true);room.flush?.();
+  }catch{if(room===R&&(!room.es||room.es.readyState!==1))setLive(false)}
+}
 function listen(){
   stop();
   try{
-    const es=new EventSource(`${RELAY}/${topic()}/sse?since=12h`);R.es=es;
+    const es=new EventSource(`${RELAY}/${R.topic}/sse?since=12h`);R.es=es;
     es.onopen=()=>setLive(true);
-    es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.event==="message"||d.message)handle(d.message)};
+    es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.event==="message"||d.message)handle(d.id,d.message)};
     es.onerror=()=>setLive(false);
   }catch{}
-  // a slow poll as a safety net (some networks block streaming)
-  const poll=async()=>{try{const r=await fetch(`${RELAY}/${topic()}/json?poll=1&since=12h`);if(r.ok){setLive(true);for(const line of (await r.text()).split("\n"))if(line.trim()){try{const d=JSON.parse(line);if(d.message)handle(d.message)}catch{}}}}catch{if(!R.es||R.es.readyState!==1)setLive(false)}};
-  poll();R.poll=setInterval(poll,20000);
+  poll();R.poll=setInterval(poll,20000);   // a slow poll as a safety net (some networks block streaming)
 }
-function stop(){R.es?.close();R.es=null;clearInterval(R.poll)}
+function stop(){if(!R)return;R.es?.close();R.es=null;clearInterval(R.poll);R.poll=null}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&R?.poll)poll()});
+addEventListener("online",()=>{if(R?.poll)poll()});
+addEventListener("offline",()=>{if(R?.poll)setLive(false)});
 
-/* ---------- local storage per room ---------- */
-const store=code=>LS.get("room-"+code,{name:"Jess",coat:"black",msgs:{}});
-const save=(code,d)=>LS.set("room-"+code,d);
-function rooms(){return LS.get("rooms",[])}
-function remember(code,role,name){const r=rooms().filter(x=>!(x.code===code&&x.role===role));r.unshift({code,role,name});LS.set("rooms",r.slice(0,12))}
-const linkFor=(code,role)=>location.origin+location.pathname+"#"+code+"/"+role;
+/* ---------- local storage ---------- */
+const load=()=>{const d=LS.get(R.store,null)||{};d.msgs=d.msgs&&typeof d.msgs==="object"?d.msgs:{};if(!COATS[d.coat])d.coat="black";if(R.role==="cat"&&!d.name)d.name="Jess";return d};
+const save=d=>LS.set(R.store,d);
+function rooms(){return LS.get("rooms",[]).map(r=>({...r,h:r.h||(r.code&&r.code+"/"+r.role)})).filter(r=>r.h)}
+function remember(h,role,name,coat){const r=rooms().filter(x=>x.h!==h);r.unshift({h,role,name:name||"",coat:coat||"black"});LS.set("rooms",r.slice(0,12))}
+const linkFor=h=>location.origin+location.pathname+"#"+h;
+const stageHTML=(inner,cls="")=>`<div class="stage ${cls}" id="stage"><div class="scene">${inner}</div></div>`;
+function setFine(){
+  $("fine").innerHTML=!R?`Notes are locked on your device before they travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a>, a free public relay that keeps them for about 12 hours. Only people with your link can unlock them.`
+    :R.v===2?`<span class="lock">🔒 Locked notes</span><br>Notes are locked before they leave this device, and only someone with your link can unlock them. Only the cat's link can send notes as the cat. They travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a> and are kept for about 12 hours.`
+    :`This cat uses an older, unlocked link: anyone with it could read the notes. Notes travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a> and are kept for about 12 hours.`;
+}
+
+/* ---------- little reactions ---------- */
+const onHead=e=>!!document.elementFromPoint(e.clientX,e.clientY)?.closest?.("svg.cat .head");
+function fx(stage,e,kind){
+  if(!stage||!stage.isConnected||reduce())return;
+  const r=stage.getBoundingClientRect(),el=document.createElement("span");
+  el.className="fx"+(kind==="h"?" h":"");if(kind==="purr")el.textContent="purr";if(kind==="say")el.textContent=SOUNDS[Math.floor(Math.random()*SOUNDS.length)];
+  const x=e?e.clientX-r.left:r.width/2+(Math.random()-.5)*120,y=e?e.clientY-r.top:r.height*.42;
+  el.style.left=Math.max(4,Math.min(r.width-40,x-9))+"px";el.style.top=y-20+"px";stage.appendChild(el);setTimeout(()=>el.remove(),1200);
+}
+// touching the head (or something nice happening) makes the cat happy for a second
+function reactor(stage,render){
+  const scene=stage.querySelector(".scene");let t=null;
+  const go=(e,say=true)=>{if(!stage.isConnected)return;scene.innerHTML=render({eyes:"joy",blush:true});scene.querySelector("svg")?.classList.add("headpat");
+    if(say)fx(stage,e,"say");fx(stage,e,"h");clearTimeout(t);t=setTimeout(()=>{t=null;if(stage.isConnected)scene.innerHTML=render({})},1000)};
+  stage.addEventListener("pointerdown",e=>{if(onHead(e))go(e)});
+  stage.redraw=()=>{if(!t)scene.innerHTML=render({})};
+  return go;
+}
+const miniCat=coat=>`<svg class="mini" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40 8 6l17 12h14l17-12-2 34c0 12-10 20-22 20S10 52 10 40z" fill="${(COATS[coat]||COATS.black)[0]}" stroke="#0002"/><circle cx="23" cy="36" r="6" fill="#e3962f"/><circle cx="41" cy="36" r="6" fill="#e3962f"/><circle cx="23" cy="36" r="3.5" fill="#120d0b"/><circle cx="41" cy="36" r="3.5" fill="#120d0b"/></svg>`;
 
 /* ---------- screens ---------- */
 function homeView(){
-  stop();$("conn").hidden=true;document.title="Cat messenger";
+  setFine();document.title="Cat messenger";
   const rs=rooms();
   $("app").innerHTML=`<div class="grid">
-   <div class="stage small">${cat({coat:"black",mood:"happy",letter:true})}</div>
-   <div>
-     <h2>Send notes through a cat</h2>
-     <p>One of you is the cat and writes little notes. The other pets the cat to read them, then purrs back.</p>
+   <div class="col">${stageHTML(cat({coat:"black",mood:"happy",letter:true}),"small")}
+     <p class="mute center small" style="margin:-6px 0 0">Psst, try patting her head.</p></div>
+   <div class="col">
+     <div><h2>Send notes through a cat</h2>
+     <p>One of you is the cat and writes little notes. The other pets the cat to read them, then purrs back.</p></div>
      <div class="card">
-       <label for="n">Name your cat</label><input id="n" maxlength="20" value="Jess" autocomplete="off">
-       <label>Coat</label><div class="chips" id="coats">${Object.entries(COATS).map(([k,c],i)=>`<button type="button" class="coat ${i?"":"on"}" data-coat="${k}" aria-label="${k}" style="background:${c[0]}"></button>`).join("")}</div>
+       <label for="n">Name your cat</label><input id="n" maxlength="20" value="Jess" autocomplete="off" enterkeyhint="done">
+       <span class="label" id="coatL">Coat</span><div class="chips" id="coats" role="radiogroup" aria-labelledby="coatL">${Object.entries(COATS).map(([k,c],i)=>`<button type="button" role="radio" aria-checked="${!i}" class="coat ${i?"":"on"}" data-coat="${k}" aria-label="${k}" title="${k}" style="background:${c[0]}"></button>`).join("")}</div>
        <div class="row"><button id="create" type="button">Make my cat</button></div>
      </div>
-     ${rs.length?`<h2 style="margin-top:26px">Your cats</h2><ul>${rs.map(r=>`<li><a href="#${esc(r.code)}/${esc(r.role)}" style="color:inherit;font-weight:800">${esc(r.name||"Cat")}</a><small>${r.role==="cat"?"You're the cat":"You pet the cat"}</small></li>`).join("")}</ul>`:""}
+     ${rs.length?`<div><h2 style="margin-top:8px">Your cats</h2><ul class="rooms" id="rooms">${rs.map(r=>`<li><a href="#${esc(r.h)}">${miniCat(r.coat)}<span>${esc(r.name||"A cat")}<small class="mute">${r.role==="cat"?"You're the cat":"You pet the cat"}</small></span></a><button class="link" type="button" data-forget="${esc(r.h)}">Remove</button></li>`).join("")}</ul></div>`:""}
    </div></div>`;
   let coat="black";
-  $("coats").onclick=e=>{const b=e.target.closest("[data-coat]");if(!b)return;coat=b.dataset.coat;$("coats").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));hs.innerHTML=cat({coat,mood:"happy",letter:true})};
-  const hs=$("app").querySelector(".stage");headTaps(hs,o=>cat({coat,mood:"happy",letter:true,...o}));
-  $("create").onclick=()=>{
-    const code=uid(20),name=$("n").value.trim().slice(0,20)||"Jess";
-    save(code,{name,coat,msgs:{},fresh:true});remember(code,"cat",name);
-    location.hash=code+"/cat";
+  const hs=$("stage");reactor(hs,o=>cat({coat,mood:"happy",letter:true,...o}));
+  $("coats").onclick=e=>{const b=e.target.closest("[data-coat]");if(!b)return;coat=b.dataset.coat;$("coats").querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-checked",x===b)});hs.redraw()};
+  $("n").onkeydown=e=>{if(e.key==="Enter")$("create").click()};
+  $("create").onclick=async()=>{
+    const b=$("create");if(b.disabled)return;b.disabled=true;
+    const name=cleanName($("n").value)||"Jess";
+    try{
+      if(!canLock())throw 0;
+      const h=await newRoom();const s=h.split("/")[0];
+      LS.set(`room-cat-${s}`,{name,coat,msgs:{},fresh:true});remember(h,"cat",name,coat);
+      location.hash=h;
+    }catch{b.disabled=false;toast("This browser can't lock notes. Open the page over https.")}
   };
+  $("rooms")&&($("rooms").onclick=e=>{const b=e.target.closest("[data-forget]");if(!b)return;
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Remove"}},3500);return}
+    const h=b.dataset.forget;LS.set("rooms",rooms().filter(r=>r.h!==h));homeView();toast("Removed from this device")});
+}
+
+function badView(msg){
+  setFine();document.title="Cat messenger";
+  $("app").innerHTML=`<div class="card narrow center">${stageHTML(cat({coat:"black",mood:"grumpy"}),"small")}<h2 style="margin-top:16px">This link doesn't open a cat</h2><p class="mute">${esc(msg)}</p><div class="row" style="justify-content:center"><a class="btn" href="#">Make your own cat</a></div></div>`;
 }
 
 function catView(){
-  const d=store(R.code);document.title=`${d.name} · Cat messenger`;
-  let mood=LS.get("mood","happy");
+  const d=load();document.title=`${d.name} · Cat messenger`;remember(R.catH,"cat",d.name,d.coat);
+  for(const m of Object.values(d.msgs))if(m.sending){m.sending=false;m.failed=true}   // page closed mid-send
+  let mood=MOODS[LS.get("mood","happy")]?LS.get("mood","happy"):"happy";
   const list=()=>Object.values(d.msgs).sort((a,b)=>b.at-a.at);
-  const status=m=>m.purr?`<span class="st purr">Purred back ♥ ${esc(time(m.purr))}</span>`:m.read?`<span class="st read">Petted and read ${esc(time(m.read))}</span>`:m.failed?`<span class="st">Not sent. Tap to retry</span>`:`<span class="st">Waiting for pets</span>`;
-  const friend=linkFor(R.code,"pet");
+  const status=m=>m.purr?`<span class="st purr">Purred back ♥ ${esc(time(m.purr))}</span>`:m.read?`<span class="st read">Petted and read · ${esc(time(m.read))}</span>`:m.failed?`<button type="button" class="st fail" data-retry="${esc(m.id)}">Not sent · tap to retry</button>`:m.sending?`<span class="st">Sending…</span>`:`<span class="st">Waiting for pets</span>`;
+  const friend=linkFor(R.petH);
   $("app").innerHTML=`<div class="grid">
-   <div>
-     <div class="stage small" id="stage">${cat({coat:d.coat,mood})}</div>
-     <div class="card" style="margin-top:16px">
-       <h2>Invite the petter</h2>
+   <div class="col">
+     <div class="o1">${stageHTML(cat({coat:d.coat,mood}),"small")}</div>
+     <div class="card o3">
+       <h2>Invite your petter</h2>
        <p>Send this link to your friend. Whoever opens it can pet ${esc(d.name)} and read your notes.</p>
        <div class="linkbox"><input id="fl" readonly value="${esc(friend)}" aria-label="Link for your friend"><button class="soft" id="copy" type="button">Copy</button></div>
-       <div class="row"><button class="soft" id="share" type="button">Share…</button></div>
-       <p class="mute" style="margin-top:12px;font-size:14px">Bookmark this page to keep being the cat. It's your own secret link.</p>
+       <div class="row" style="margin-top:10px"><button class="soft" id="share" type="button">Share…</button></div>
+       ${R.v===2?`<p class="mute small" style="margin:14px 0 0">This page's own link is your key to being ${esc(d.name)}. Bookmark it, and keep it to yourself. <button class="link" id="mine" type="button">Copy my cat link</button></p>`
+         :`<p class="notice" style="margin:14px 0 0">This cat has an older link. Anyone with the pet link could also send notes as ${esc(d.name)}. <button class="link" id="upg" type="button">Make a new locked cat</button></p>`}
      </div>
    </div>
-   <div>
-     <div id="who"><h2 style="display:inline">You're ${esc(d.name)}</h2> <button class="link" id="ren" type="button">Rename</button></div>
-     <div id="renBox" hidden class="card" style="margin-bottom:14px"><label for="rn">New name for your cat</label><input id="rn" maxlength="20" value="${esc(d.name)}" autocomplete="off"><div class="row"><button id="renSave" type="button">Save name</button><button class="soft" id="renX" type="button">Cancel</button></div></div>
-     <div class="card">
-       <label for="msg">What should ${esc(d.name)} say?</label>
-       <textarea id="msg" maxlength="500" placeholder="miss you, dinner at 7?"></textarea>
-       <label>${esc(d.name)} is feeling</label>
-       <div class="chips" id="moods">${Object.entries(MOODS).map(([k,v])=>`<button type="button" data-mood="${k}" class="${k===mood?"on":""}">${v}</button>`).join("")}</div>
-       <div class="row"><button id="send" type="button">Send with ${esc(d.name)}</button></div>
+   <div class="col">
+     <div class="o2">
+       <div id="who" style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px"><h2 style="margin:0">You're ${esc(d.name)}</h2><button class="link" id="ren" type="button">Rename</button></div>
+       <div id="renBox" hidden class="card" style="margin-bottom:14px"><label for="rn">New name for your cat</label><input id="rn" maxlength="20" value="${esc(d.name)}" autocomplete="off" enterkeyhint="done"><div class="row"><button id="renSave" type="button">Save name</button><button class="soft" id="renX" type="button">Cancel</button></div></div>
+       <div class="card">
+         <label for="msg">What should ${esc(d.name)} say? <span class="count" id="cnt"></span></label>
+         <textarea id="msg" maxlength="500" placeholder="miss you, dinner at 7?" enterkeyhint="send"></textarea>
+         <span class="label" id="moodL">${esc(d.name)} is feeling</span>
+         <div class="chips" id="moods" role="radiogroup" aria-labelledby="moodL">${Object.entries(MOODS).map(([k,v])=>`<button type="button" role="radio" aria-checked="${k===mood}" data-mood="${k}" class="${k===mood?"on":""}">${v}</button>`).join("")}</div>
+         <div class="row"><button id="send" type="button">Send with ${esc(d.name)}</button></div>
+       </div>
      </div>
-     <h2 style="margin-top:24px">Sent notes</h2>
-     <ul id="sent"></ul>
+     <div class="o4"><h2>Sent notes</h2><ul class="list" id="sent"></ul></div>
    </div></div>`;
-  const drawSent=()=>{const l=list();$("sent").innerHTML=l.length?l.map(m=>`<li data-id="${esc(m.id)}"><div class="t">${esc(m.text)}</div><small>${esc(MOODS[m.mood]||"")} · ${esc(time(m.at))}</small>${status(m)}</li>`).join(""):`<li class="mute">No notes yet. Write your first one.</li>`};
+  setFine();
+  const stage=$("stage"),happy=reactor(stage,o=>cat({coat:d.coat,mood,...o}));
+  const drawSent=()=>{const l=list();$("sent").innerHTML=l.length?l.map(m=>`<li><div class="t">${esc(m.text)}</div><small>${esc(MOODS[m.mood]||"")} · ${esc(time(m.at))}</small>${status(m)}</li>`).join(""):`<li class="empty">No notes yet. Write your first one.</li>`};
   drawSent();
-  headTaps($("stage"),o=>cat({coat:d.coat,mood,...o}));
-  $("moods").onclick=e=>{const b=e.target.closest("[data-mood]");if(!b)return;mood=b.dataset.mood;LS.set("mood",mood);$("moods").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("stage").innerHTML=cat({coat:d.coat,mood})};
+  const cnt=()=>{const n=$("msg").value.length;$("cnt").textContent=n>400?`${500-n} left`:""};
+  $("moods").onclick=e=>{const b=e.target.closest("[data-mood]");if(!b)return;mood=b.dataset.mood;LS.set("mood",mood);$("moods").querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-checked",x===b)});stage.redraw()};
   const go=async m=>{
-    m.failed=false;d.msgs[m.id]=m;save(R.code,d);drawSent();
+    if(m.sending)return;
+    m.failed=false;m.sending=true;d.msgs[m.id]=m;save(d);drawSent();
     const ok=await send({k:"msg",id:m.id,text:m.text,mood:m.mood,name:d.name,coat:d.coat});
-    if(!ok){m.failed=true;save(R.code,d);drawSent();toast("Couldn't send. Check your connection.")}else toast(`${d.name} is on the way`);
+    m.sending=false;if(!d.msgs[m.id])return;
+    if(!ok){m.failed=true;save(d);drawSent();toast("Couldn't send. It'll retry when you're back online.")}else{save(d);drawSent();toast(`${d.name} is on the way`)}
   };
   $("send").onclick=()=>{
-    const text=$("msg").value.trim();if(!text){$("msg").focus();return}
-    $("msg").value="";LS.set("draft-"+R.code,"");
-    go({id:uid(10),text:text.slice(0,500),mood,at:Date.now()});
+    const text=$("msg").value.trim();if(!text){$("msg").focus();toast(`Write something for ${d.name} to carry`);return}
+    $("msg").value="";LS.del("draft-"+R.id);cnt();
+    go({id:uid(12),text:text.slice(0,500),mood,at:Date.now()});
   };
-  $("msg").value=LS.get("draft-"+R.code,"");
-  $("msg").oninput=e=>LS.set("draft-"+R.code,e.target.value);
-  $("msg").onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))$("send").click()};
-  $("sent").onclick=e=>{const li=e.target.closest("li[data-id]");const m=li&&d.msgs[li.dataset.id];if(m?.failed)go(m)};
-  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(friend);toast("Link copied")}catch{$("fl").select();toast("Select the link and copy it")}};
-  $("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:`${d.name} has notes for you`,text:`Pet ${d.name} to read my notes`,url:friend})}catch{}}else $("copy").click()};
-  if(d.fresh){d.fresh=false;save(R.code,d);toast(`${d.name} is ready. Invite your friend.`)}
-  $("ren").onclick=()=>{$("renBox").hidden=false;$("rn").focus();$("rn").select()};
+  $("msg").value=LS.get("draft-"+R.id,"");cnt();
+  $("msg").oninput=e=>{LS.set("draft-"+R.id,e.target.value);cnt()};
+  $("msg").onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();$("send").click()}};
+  $("sent").onclick=e=>{const b=e.target.closest("[data-retry]");const m=b&&d.msgs[b.dataset.retry];if(m?.failed)go(m)};
+  const copy=async(text,ok)=>{try{await navigator.clipboard.writeText(text);toast(ok)}catch{$("fl").focus();$("fl").select();toast("Select the link and copy it")}};
+  $("copy").onclick=()=>copy(friend,"Link copied. Send it to your friend.");
+  $("fl").onfocus=e=>e.target.select();
+  $("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:`${d.name} has notes for you`,text:`Pet ${d.name} to read my notes`,url:friend})}catch{}}else copy(friend,"Link copied. Send it to your friend.")};
+  $("mine")&&($("mine").onclick=()=>copy(linkFor(R.catH),"Your cat link is copied. Keep it secret."));
+  $("upg")&&($("upg").onclick=()=>{location.hash=""});
+  $("ren").onclick=()=>{$("renBox").hidden=false;$("rn").value=d.name;$("rn").focus();$("rn").select()};
   $("renX").onclick=()=>{$("renBox").hidden=true};
-  $("rn").onkeydown=e=>{if(e.key==="Enter")$("renSave").click()};
+  $("rn").onkeydown=e=>{if(e.key==="Enter")$("renSave").click();if(e.key==="Escape")$("renX").click()};
+  let helloing=false;
+  const hello=async()=>{if(helloing)return true;helloing=true;try{if(await send({k:"name",id:uid(12),name:d.name,coat:d.coat})){d.said=Date.now();save(d);return true}return false}finally{helloing=false}};
   $("renSave").onclick=async()=>{
-    const n=$("rn").value.trim().slice(0,20);if(!n){$("rn").focus();return}
+    const n=cleanName($("rn").value);if(!n){$("rn").focus();return}
     if(n===d.name){$("renBox").hidden=true;return}
-    d.name=n;save(R.code,d);remember(R.code,"cat",n);catView();toast(`Your cat is now ${n}`);
-    if(!await send({k:"name",id:uid(10),name:n,coat:d.coat}))toast("Renamed here. Your friend will see it with your next note.");
+    d.name=n;d.nameAt=Date.now();d.said=0;save(d);const room=R;catView();toast(`Your cat is now ${n}`);
+    if(!await hello()&&room===R){d.said=0;save(d);toast("Renamed here. Your friend will see it once you're back online.")}
   };
-  R.onmsg=p=>{
-    if(p.k==="msg"&&!d.msgs[p.id]){if(!Object.keys(d.msgs).length&&typeof p.name==="string"&&p.name.trim()){d.name=p.name.trim().slice(0,20);if(COATS[p.coat])d.coat=p.coat}
-      d.msgs[p.id]={id:p.id,text:String(p.text||"").slice(0,500),mood:MOODS[p.mood]?p.mood:"happy",at:Number(p.at)||Date.now()}}
+  R.flush=()=>{
+    for(const m of Object.values(d.msgs))if(m.failed)go(m);
+    if(!d.said||Date.now()-d.said>6*3600e3)hello();   // so the petter learns the name even before the first note
+  };
+  R.onmsg=(p,fromCat)=>{
+    if(p.k==="msg"&&fromCat&&!d.msgs[p.id]){   // my own note, sent from another device
+      d.msgs[p.id]={id:p.id,text:String(p.text??"").slice(0,500),mood:MOODS[p.mood]?p.mood:"happy",at:p.at}}
+    if(p.k==="name"&&fromCat&&R.v===2&&cleanName(p.name)&&cleanName(p.name)!==d.name&&p.at>(d.nameAt||0)){
+      d.name=cleanName(p.name);d.nameAt=p.at;if(COATS[p.coat])d.coat=p.coat;save(d);remember(R.catH,"cat",d.name,d.coat);catView();return}
     if((p.k==="read"||p.k==="purr")&&d.msgs[p.id]){const m=d.msgs[p.id];
-      if(p.k==="read"&&!m.read){m.read=p.at;toast(`Your note was read`)}
-      if(p.k==="purr"&&!m.purr){m.purr=p.at;m.read=m.read||p.at;toast(`Purr! They loved your note`);fx($("stage"),null,"purr")}}
-    save(R.code,d);drawSent();
+      if(p.k==="read"&&!m.read){m.read=p.at;if(fresh(p.at)){toast("Your note was read");happy(null,false)}}
+      if(p.k==="purr"&&!m.purr){m.purr=p.at;m.read=m.read||p.at;if(fresh(p.at)){toast("Purr! They loved your note");fx(stage,null,"purr");happy(null,false)}}}
+    save(d);drawSent();
   };
+  if(d.fresh){d.fresh=false;save(d);toast(`${d.name} is ready. Invite your friend.`)}
   listen();
 }
 
 function petView(){
-  const d=store(R.code);
+  const d=load();
+  const nm=()=>d.name||"your cat",Nm=()=>d.name||"Your cat";
   const msgs=()=>Object.values(d.msgs).sort((a,b)=>a.at-b.at);
   const unread=()=>msgs().filter(m=>!m.read);
   let shown=null,progress=0,last=null,petting=false,quiet=0,headpat=false,hpT=null;
-  const pat=e=>{const was=headpat;headpat=true;clearTimeout(hpT);hpT=setTimeout(()=>{headpat=false;if(!petting)drawCat();else drawCat()},700);if(!was){drawCat();fx(st,e,"say")}};
   const NEED=900;
-  const title=()=>{const n=unread().length;document.title=(n?`(${n}) `:"")+`${d.name} · Cat messenger`};
+  const title=()=>{const n=unread().length;document.title=(n?`(${n}) `:"")+`${d.name||"Cat"} · Cat messenger`};
   $("app").innerHTML=`<div class="grid">
-    <div>
-      <div class="stage" id="stage"></div>
-      <p class="mute" id="hint" style="text-align:center;margin-top:10px"></p>
+    <div class="col">
+      <div>${stageHTML("")}<p class="mute center" id="hint" style="margin:10px 0 0"></p></div>
     </div>
-    <div>
+    <div class="col">
       <div id="noteBox"></div>
-      <h2 style="margin-top:20px">Earlier notes</h2>
-      <ul id="old"></ul>
+      <div id="oldBox" hidden><h2>Earlier notes</h2><ul class="list" id="old"></ul></div>
     </div></div>`;
+  setFine();
+  const st=$("stage"),scene=st.querySelector(".scene");
   const drawCat=()=>{
     const u=unread(),c=u[0]||msgs().at(-1);
-    const mood=petting?"happy":u.length?(c?.mood||"happy"):"sleepy";
-    $("stage").innerHTML=`${u.length?`<div class="bubble">${esc(d.name)} has ${u.length>1?u.length+" notes":"a note"} for you</div>`:""}${cat({coat:d.coat,mood,letter:!!u.length,eyes:headpat?"joy":petting?"closed":null,blush:headpat})}<div class="hearts">${[0,1,2,3,4].map(i=>`<b class="${progress/NEED>i/5+0.001?"on":""}"></b>`).join("")}</div>`;
-    const svg=$("stage").querySelector("svg");if(headpat)svg.classList.add("headpat");else if(u.length&&!petting)svg.classList.add("wiggle");if(petting&&!headpat)svg.classList.add("purr");
-    $("hint").textContent=u.length?`Stroke ${d.name} to get the note`:msgs().length?`${d.name} is napping. Pets are still welcome.`:`Waiting for ${d.name}'s first note…`;
+    const mood=headpat||petting?"happy":u.length?(c?.mood||"happy"):msgs().length?"sleepy":"happy";
+    scene.innerHTML=`${u.length?`<div class="bubble">${esc(Nm())} has ${u.length>1?u.length+" notes":"a note"} for you</div>`:""}${cat({coat:d.coat,mood,letter:!!u.length,eyes:headpat?"joy":petting?"closed":null,blush:headpat})}<div class="hearts" aria-hidden="true">${[0,1,2,3,4].map(i=>`<b class="${progress/NEED>i/5+0.001?"on":""}"></b>`).join("")}</div>`;
+    const svg=scene.querySelector("svg");if(headpat)svg.classList.add("headpat");else if(petting)svg.classList.add("purr");else if(u.length)svg.classList.add("wiggle");
+    $("hint").textContent=u.length?`Stroke ${nm()} to get the note. Head pats work twice as fast.`:msgs().length?`${Nm()} is napping. Pets are still welcome.`:`Waiting for ${d.name?d.name+"'s":"the"} first note…`;
+    st.setAttribute("aria-label",`Pet ${nm()}. Press Enter a few times to pet with the keyboard.`);
     title();
   };
-  const drawNote=()=>{
-    $("noteBox").innerHTML=shown?`<div class="note"><div class="from">${esc(d.name)} says</div><div class="msg">${esc(shown.text)}</div><small>${esc(MOODS[shown.mood]||"")} · ${esc(time(shown.at))}</small>
-      <div class="row">${shown.purr?`<span class="st purr">You purred back ♥</span>`:`<button id="purr" type="button">Purr back ♥</button>`}${unread().length?`<button class="soft" id="next" type="button">Next note (${unread().length})</button>`:""}</div></div>`
-      :`<div class="card"><h2>${unread().length?"A note is waiting":"No new notes"}</h2><p class="mute">${unread().length?`Pet ${esc(d.name)} to read it.`:`When ${esc(d.name)} brings a note, it shows up here.`}</p></div>`;
-    const old=msgs().filter(m=>m.read&&m!==shown).reverse();
-    $("old").innerHTML=old.length?old.map(m=>`<li><div class="t">${esc(m.text)}</div><small>${esc(MOODS[m.mood]||"")} · ${esc(time(m.at))}${m.purr?" · purred back ♥":""}</small></li>`).join(""):`<li class="mute">Nothing yet.</li>`;
-    $("purr")&&($("purr").onclick=async()=>{shown.purr=Date.now();save(R.code,d);drawNote();fx($("stage"),null,"purr");await send({k:"purr",id:shown.id})});
-    $("next")&&($("next").onclick=()=>{shown=null;drawNote();drawCat();$("stage").scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"})});
+  const hearts=()=>st.querySelectorAll(".hearts b").forEach((b,i)=>b.classList.toggle("on",progress/NEED>i/5+0.001));
+  const pat=e=>{const was=headpat;headpat=true;clearTimeout(hpT);hpT=setTimeout(()=>{headpat=false;drawCat()},700);if(!was){drawCat();fx(st,e,"say")}};
+  const actions=()=>{
+    const row=$("noteActs");if(!row||!shown)return;const n=unread().length;
+    row.innerHTML=`${shown.purr?`<span class="st purr">You purred back ♥</span>`:`<button id="purr" type="button">Purr back ♥</button>`}${n?`<button class="soft" id="next" type="button">Next note (${n})</button>`:""}`;
+    $("purr")&&($("purr").onclick=async()=>{const m=shown;m.purr=Date.now();m.purrAck=false;save(d);actions();fx(st,null,"purr");
+      if(await send({k:"purr",id:m.id})){m.purrAck=true;save(d)}else toast("Purr saved. It'll reach them when you're back online.")});
+    $("next")&&($("next").onclick=()=>{shown=null;drawNote();drawCat();st.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"})});
+  };
+  const drawOld=()=>{const old=msgs().filter(m=>m.read&&m!==shown).reverse();$("oldBox").hidden=!old.length;
+    $("old").innerHTML=old.map(m=>`<li><div class="t">${esc(m.text)}</div><small>${esc(MOODS[m.mood]||"")} · ${esc(time(m.at))}${m.purr?" · purred back ♥":""}</small></li>`).join("")};
+  const drawNote=(anim=false)=>{
+    const n=unread().length;
+    $("noteBox").innerHTML=shown?`<div class="note${anim?" pop":""}"><div class="from">${esc(Nm())} says</div><div class="msg">${esc(shown.text)}</div><small>${esc(MOODS[shown.mood]||"")} · ${esc(time(shown.at))}</small><div class="row" id="noteActs"></div></div>`
+      :`<div class="card"><h2>${n?(n>1?n+" notes are waiting":"A note is waiting"):"No new notes"}</h2><p class="mute" style="margin:0">${n?`Pet ${esc(nm())} to read ${n>1?"the first one":"it"}.`:msgs().length?`You're all caught up. New notes from ${esc(nm())} show up here.`:`When ${esc(nm())} brings a note, it shows up here.`}</p></div>`;
+    actions();drawOld();
   };
   const reveal=()=>{
+    petting=false;last=null;
     const m=unread()[0];progress=0;
-    if(!m){toast(`${d.name} purrs happily`);drawCat();return}
-    m.read=Date.now();shown=m;save(R.code,d);
-    for(let i=0;i<6;i++)setTimeout(()=>fx($("stage"),null,"h"),i*90);
-    drawCat();drawNote();send({k:"read",id:m.id});
+    if(!m){toast(`${Nm()} purrs happily`);fx(st,null,"purr");drawCat();return}
+    m.read=Date.now();m.readAck=false;shown=m;save(d);
+    for(let i=0;i<6;i++)setTimeout(()=>fx(st,null,"h"),i*90);
+    drawCat();drawNote(true);
+    send({k:"read",id:m.id}).then(ok=>{if(ok){m.readAck=true;save(d)}});
     if(matchMedia("(max-width:760px)").matches)$("noteBox").scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"});
   };
-  // petting: stroke (drag) across the cat, or tap a few times
-  const st=$("stage");
-  st.addEventListener("pointerdown",e=>{if(!e.target.closest("svg"))return;petting=true;last=[e.clientX,e.clientY];const h=onHead(e);progress+=h?240:120;st.setPointerCapture(e.pointerId);if(h)pat(e);else drawCat();fx(st,e,"h");if(progress>=NEED){petting=false;last=null;reveal()}});
-  st.addEventListener("pointermove",e=>{if(!petting||!last)return;const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];const h=onHead(e);progress+=Math.hypot(dx,dy)*(h?2:1);if(h)pat(e);
+  // petting: stroke (drag) across the cat, or tap a few times. Head pats count double.
+  st.addEventListener("pointerdown",e=>{if(!e.target.closest("svg.cat")||e.button>0)return;
+    petting=true;last=[e.clientX,e.clientY];const h=onHead(e);progress+=h?240:120;
+    try{st.setPointerCapture(e.pointerId)}catch{}
+    if(h)pat(e);else drawCat();fx(st,e,"h");if(progress>=NEED)reveal()});
+  st.addEventListener("pointermove",e=>{if(!petting||!last)return;
+    const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];const h=onHead(e);
+    progress+=Math.min(Math.hypot(dx,dy),80)*(h?2:1);if(h)pat(e);
     if(Date.now()-quiet>140){quiet=Date.now();fx(st,e,h&&Math.random()<.35?"say":Math.random()<.3?"purr":"h")}
-    st.querySelectorAll(".hearts b").forEach((b,i)=>b.classList.toggle("on",progress/NEED>i/5+0.001));
-    if(progress>=NEED){petting=false;last=null;reveal()}});
+    hearts();if(progress>=NEED)reveal()});
   const up=()=>{if(!petting)return;petting=false;last=null;if(progress>=NEED)reveal();else drawCat()};
-  st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
-  st.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();progress+=NEED/4;fx(st,null,"h");if(progress>=NEED)reveal();else drawCat()}});
-  st.tabIndex=0;st.setAttribute("aria-label",`Pet ${d.name}. Press Enter a few times to pet with the keyboard.`);
-  R.onmsg=p=>{
-    if(p.k==="msg"&&!d.msgs[p.id]){
-      d.msgs[p.id]={id:p.id,text:String(p.text||"").slice(0,500),mood:MOODS[p.mood]?p.mood:"happy",at:Number(p.at)||Date.now()};
-      if(typeof p.name==="string"&&p.name.trim())d.name=p.name.trim().slice(0,20);
-      if(COATS[p.coat])d.coat=p.coat;
-      remember(R.code,"pet",d.name);save(R.code,d);
-      if(Date.now()-(Number(p.at)||0)<60000){toast(`${d.name} brought you a note`);if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){try{new Notification(`${d.name} has a note for you`,{body:"Pet the cat to read it"})}catch{}}}
-      if(!petting)drawCat();if(!shown)drawNote();
-    }
-    if(p.k==="purr"&&d.msgs[p.id]&&!d.msgs[p.id].purr){d.msgs[p.id].purr=p.at;save(R.code,d);drawNote()}
-    if(p.k==="name"&&typeof p.name==="string"&&p.name.trim()&&p.name.trim().slice(0,20)!==d.name){d.name=p.name.trim().slice(0,20);if(COATS[p.coat])d.coat=p.coat;save(R.code,d);remember(R.code,"pet",d.name);if(Date.now()-(Number(p.at)||0)<60000)toast(`The cat is now called ${d.name}`);if(!petting)drawCat();drawNote()}
-    if(p.k==="read"&&d.msgs[p.id]&&!d.msgs[p.id].read){d.msgs[p.id].read=p.at;save(R.code,d);drawCat();drawNote()}
+  st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);st.addEventListener("lostpointercapture",up);
+  st.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();progress+=NEED/4;fx(st,null,"h");if(progress>=NEED)reveal();else{drawCat()}}});
+  st.tabIndex=0;st.setAttribute("role","button");
+  let flushing=false;
+  R.flush=async()=>{if(flushing)return;flushing=true;try{
+    for(const m of Object.values(d.msgs)){
+      if(m.read&&m.readAck===false&&await send({k:"read",id:m.id})){m.readAck=true;save(d)}
+      if(m.purr&&m.purrAck===false&&await send({k:"purr",id:m.id})){m.purrAck=true;save(d)}
+    }}finally{flushing=false}
   };
-  remember(R.code,"pet",d.name);
+  R.onmsg=(p,fromCat)=>{
+    if((p.k==="msg"||p.k==="name")&&!fromCat)return;      // only the cat's own key can speak as the cat
+    const newer=p.at>=(d.nameAt||0);
+    if((p.k==="msg"||p.k==="name")&&newer){const n=cleanName(p.name);const renamed=n&&d.name&&n!==d.name;
+      if(n){d.name=n;d.nameAt=p.at}if(COATS[p.coat])d.coat=p.coat;
+      if(renamed&&p.k==="name"&&fresh(p.at))toast(`The cat is now called ${d.name}`)}
+    if(p.k==="msg"&&!d.msgs[p.id]){
+      d.msgs[p.id]={id:p.id,text:String(p.text??"").slice(0,500),mood:MOODS[p.mood]?p.mood:"happy",at:p.at};
+      if(fresh(p.at)){toast(`${Nm()} brought you a note`);if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){try{new Notification(`${Nm()} has a note for you`,{body:"Pet the cat to read it",tag:R.id})}catch{}}}
+    }
+    if(p.k==="purr"&&d.msgs[p.id]&&!d.msgs[p.id].purr){d.msgs[p.id].purr=p.at;d.msgs[p.id].read=d.msgs[p.id].read||p.at}
+    if(p.k==="read"&&d.msgs[p.id]&&!d.msgs[p.id].read)d.msgs[p.id].read=p.at;
+    save(d);remember(R.petH,"pet",d.name,d.coat);
+    if(!petting&&!headpat)drawCat();else title();
+    if(shown){actions();drawOld()}else drawNote();
+  };
+  remember(R.petH,"pet",d.name,d.coat);
   drawCat();drawNote();listen();
   if("Notification" in window&&Notification.permission==="default"){
-    const b=document.createElement("button");b.className="link";b.textContent="Tell me when a note arrives";b.style.display="block";b.style.margin="6px auto 0";
+    const b=document.createElement("button");b.className="link";b.type="button";b.textContent="Tell me when a note arrives";b.style.cssText="display:block;margin:6px auto 0";
     b.onclick=async()=>{try{await Notification.requestPermission()}catch{}b.remove()};$("hint").after(b);
   }
 }
 
-const SOUNDS=["mrrp!","prrr","mew!","purr"];
-const onHead=e=>!!document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".head");
-// tap the head on any non-petting stage: a quick happy reaction
-function headTaps(stage,render){
-  let t;stage.addEventListener("pointerdown",e=>{if(!onHead(e))return;
-    stage.innerHTML=render({eyes:"joy",blush:true});stage.querySelector("svg")?.classList.add("headpat");
-    fx(stage,e,"say");fx(stage,e,"h");clearTimeout(t);t=setTimeout(()=>{stage.innerHTML=render({})},1000)});
-}
-function fx(stage,e,kind){
-  if(!stage||reduce())return;
-  const r=stage.getBoundingClientRect(),el=document.createElement("span");
-  el.className="fx"+(kind==="h"?" h":"");if(kind==="purr")el.textContent="purr";if(kind==="say")el.textContent=SOUNDS[Math.floor(Math.random()*SOUNDS.length)];
-  const x=e?e.clientX-r.left:r.width/2+(Math.random()-.5)*120,y=e?e.clientY-r.top:r.height*.45;
-  el.style.left=x-9+"px";el.style.top=y-20+"px";stage.appendChild(el);setTimeout(()=>el.remove(),1200);
-}
-
 /* ---------- routing ---------- */
-function route(){
-  const m=location.hash.slice(1).match(/^([a-z0-9]{12,40})\/(cat|pet)$/);
-  if(!m){R.code=null;homeView();return}
-  R.code=m[1];R.role=m[2];
+let routeN=0;
+async function route(){
+  const n=++routeN;let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}h=h.trim();
+  stop();R=null;$("conn").hidden=true;
+  if(!h){homeView();return}
+  let r;try{r=await openRoom(h)}catch{r={bad:"This link couldn't be opened. Ask for it again, or make your own cat."}}
+  if(n!==routeN)return;
+  if(r.bad){badView(r.bad);return}
+  R=r;scrollTo(0,0);
   if(R.role==="cat")catView();else petView();
 }
-$("home").onclick=e=>{e.preventDefault();history.pushState("",document.title,location.pathname);route()};
-addEventListener("hashchange",route);
+$("home").onclick=e=>{e.preventDefault();if(location.hash){history.pushState("",document.title,location.pathname+location.search)}route()};
+addEventListener("hashchange",route);addEventListener("popstate",()=>{if(!location.hash)route()});
 route();
 }
 </script>
