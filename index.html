@@ -76,7 +76,13 @@ li small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .fine{font-size:13px;color:var(--mute);margin-top:22px}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:800;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:.25s;z-index:5;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.tail,.cat.purr,.cat.wiggle .head,.fx,.note{animation:none}}
+.cat .ear{transform-box:fill-box;transform-origin:50% 100%}
+.cat.headpat .ear.l{animation:earl .3s ease-in-out 3}.cat.headpat .ear.r{animation:earr .3s ease-in-out 3}
+@keyframes earl{50%{transform:rotate(-14deg) translateY(4px)}}@keyframes earr{50%{transform:rotate(14deg) translateY(4px)}}
+.cat.headpat .head{animation:nuzzle .7s ease-in-out infinite;transform-origin:200px 250px}
+@keyframes nuzzle{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translate(-2px,4px)}}
+.stage svg .head{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.tail,.cat.purr,.cat.wiggle .head,.cat.headpat .head,.cat.headpat .ear,.fx,.note{animation:none}}
 </style>
 </head>
 <body>
@@ -106,12 +112,13 @@ const COATS={black:["#151012","#4b3628"],ginger:["#e58a3a","#9a4f1c"],grey:["#7d
 const MOODS={happy:"Happy",loving:"Loving",sleepy:"Sleepy",hungry:"Hungry",grumpy:"Grumpy"};
 
 /* ---------- the cat drawing (flat silhouette style) ---------- */
-function cat({coat="black",mood="happy",letter=false,eyes=null}={}){
+function cat({coat="black",mood="happy",letter=false,eyes=null,blush:bl=false}={}){
   const [F,L]=COATS[coat]||COATS.black;
   const ring="#e3962f",ear=coat==="black"?"#3a2a22":L;
   const e=eyes||{happy:"open",loving:"heart",sleepy:"closed",hungry:"wide",grumpy:"flat"}[mood]||"open";
   const eye=x=>{const y=182;
     if(e==="closed")return `<path d="M${x-20} ${y} q20 16 40 0" fill="none" stroke="${ring}" stroke-width="5" stroke-linecap="round"/>`;
+    if(e==="joy")return `<path d="M${x-20} ${y+6} q20 -24 40 0" fill="none" stroke="${ring}" stroke-width="6" stroke-linecap="round"/>`;
     const r=e==="wide"?33:31,pr=e==="wide"?24:22;
     let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="${ring}"/><circle cx="${x}" cy="${y}" r="${pr}" fill="#120d0b"/>`;
     if(e==="heart")s+=`<path d="M${x} ${y+12} c-22-14-14-32 0-21 c14-11 22 7 0 21z" fill="#ff6b8b"/>`;
@@ -121,7 +128,7 @@ function cat({coat="black",mood="happy",letter=false,eyes=null}={}){
   const mouth=mood==="hungry"?`<path d="M192 222 q8 14 16 0z" fill="#e2687f"/>`
     :mood==="grumpy"?`<path d="M190 224 q10-7 20 0" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`
     :`<path d="M188 216 q6 9 12 1 q6 8 12-1" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`;
-  const blush=mood==="loving"?`<ellipse cx="140" cy="214" rx="16" ry="8" fill="#ff6b8b" opacity=".45"/><ellipse cx="260" cy="214" rx="16" ry="8" fill="#ff6b8b" opacity=".45"/>`:"";
+  const blush=mood==="loving"||bl?`<ellipse cx="140" cy="214" rx="16" ry="8" fill="#ff6b8b" opacity=".45"/><ellipse cx="260" cy="214" rx="16" ry="8" fill="#ff6b8b" opacity=".45"/>`:"";
   const zzz=mood==="sleepy"?`<text x="292" y="98" font-family="Fredoka" font-size="32" fill="currentColor" opacity=".55">z</text><text x="318" y="70" font-family="Fredoka" font-size="22" fill="currentColor" opacity=".4">z</text>`:"";
   const env=letter?`<g class="letter"><rect x="158" y="372" width="84" height="56" rx="5" fill="#fffaf0" stroke="#d9b98c" stroke-width="3"/><path d="M160 376 l40 28 l40-28" fill="none" stroke="#d9b98c" stroke-width="3"/><path d="M200 400 c-9-6-6-13 0-9 c6-4 9 3 0 9z" fill="#e8556d"/></g>`:"";
   return `<svg class="cat" viewBox="0 0 400 470" role="img" aria-label="A cat${letter?" holding a note":""}">
@@ -132,9 +139,8 @@ function cat({coat="black",mood="happy",letter=false,eyes=null}={}){
   <path d="M140 430 q8-12 16 0 q8-12 16 0 M174 430 q8-12 16 0 M208 430 q8-12 16 0 q8-12 16 0 M246 430 q8-10 16 0" fill="none" stroke="${L}" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
   ${env}
   <g class="head">
-    <path d="M108 160 C104 110 108 70 122 36 C150 54 172 80 186 100 Z" fill="${F}"/><path d="M292 160 C296 110 292 70 278 36 C250 54 228 80 214 100 Z" fill="${F}"/>
-    <path d="M122 132 C120 104 124 80 130 60 C148 74 160 88 170 102 Z" fill="${ear}"/><path d="M278 132 C280 104 276 80 270 60 C252 74 240 88 230 102 Z" fill="${ear}"/>
-    <path d="M126 92 l10 10 M132 80 l8 12 M274 92 l-10 10 M268 80 l-8 12" stroke="${L}" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <g class="ear l"><path d="M108 160 C104 110 108 70 122 36 C150 54 172 80 186 100 Z" fill="${F}"/><path d="M122 132 C120 104 124 80 130 60 C148 74 160 88 170 102 Z" fill="${ear}"/><path d="M126 92 l10 10 M132 80 l8 12" stroke="${L}" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>
+    <g class="ear r"><path d="M292 160 C296 110 292 70 278 36 C250 54 228 80 214 100 Z" fill="${F}"/><path d="M278 132 C280 104 276 80 270 60 C252 74 240 88 230 102 Z" fill="${ear}"/><path d="M274 92 l-10 10 M268 80 l-8 12" stroke="${L}" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>
     <ellipse cx="200" cy="184" rx="104" ry="90" fill="${F}"/>
     ${eye(156)}${eye(244)}${blush}
     <path d="M191 204 h18 l-9 10z" fill="${coat==="black"?"#3a2a22":"#d9776f"}"/>
@@ -198,7 +204,8 @@ function homeView(){
      ${rs.length?`<h2 style="margin-top:26px">Your cats</h2><ul>${rs.map(r=>`<li><a href="#${esc(r.code)}/${esc(r.role)}" style="color:inherit;font-weight:800">${esc(r.name||"Cat")}</a><small>${r.role==="cat"?"You're the cat":"You pet the cat"}</small></li>`).join("")}</ul>`:""}
    </div></div>`;
   let coat="black";
-  $("coats").onclick=e=>{const b=e.target.closest("[data-coat]");if(!b)return;coat=b.dataset.coat;$("coats").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("app").querySelector(".stage").innerHTML=cat({coat,mood:"happy",letter:true})};
+  $("coats").onclick=e=>{const b=e.target.closest("[data-coat]");if(!b)return;coat=b.dataset.coat;$("coats").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));hs.innerHTML=cat({coat,mood:"happy",letter:true})};
+  const hs=$("app").querySelector(".stage");headTaps(hs,o=>cat({coat,mood:"happy",letter:true,...o}));
   $("create").onclick=()=>{
     const code=uid(20),name=$("n").value.trim().slice(0,20)||"Jess";
     save(code,{name,coat,msgs:{},fresh:true});remember(code,"cat",name);
@@ -238,6 +245,7 @@ function catView(){
    </div></div>`;
   const drawSent=()=>{const l=list();$("sent").innerHTML=l.length?l.map(m=>`<li data-id="${esc(m.id)}"><div class="t">${esc(m.text)}</div><small>${esc(MOODS[m.mood]||"")} · ${esc(time(m.at))}</small>${status(m)}</li>`).join(""):`<li class="mute">No notes yet. Write your first one.</li>`};
   drawSent();
+  headTaps($("stage"),o=>cat({coat:d.coat,mood,...o}));
   $("moods").onclick=e=>{const b=e.target.closest("[data-mood]");if(!b)return;mood=b.dataset.mood;LS.set("mood",mood);$("moods").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("stage").innerHTML=cat({coat:d.coat,mood})};
   const go=async m=>{
     m.failed=false;d.msgs[m.id]=m;save(R.code,d);drawSent();
@@ -280,7 +288,8 @@ function petView(){
   const d=store(R.code);
   const msgs=()=>Object.values(d.msgs).sort((a,b)=>a.at-b.at);
   const unread=()=>msgs().filter(m=>!m.read);
-  let shown=null,progress=0,last=null,petting=false,quiet=0;
+  let shown=null,progress=0,last=null,petting=false,quiet=0,headpat=false,hpT=null;
+  const pat=e=>{const was=headpat;headpat=true;clearTimeout(hpT);hpT=setTimeout(()=>{headpat=false;if(!petting)drawCat();else drawCat()},700);if(!was){drawCat();fx(st,e,"say")}};
   const NEED=900;
   const title=()=>{const n=unread().length;document.title=(n?`(${n}) `:"")+`${d.name} · Cat messenger`};
   $("app").innerHTML=`<div class="grid">
@@ -296,8 +305,8 @@ function petView(){
   const drawCat=()=>{
     const u=unread(),c=u[0]||msgs().at(-1);
     const mood=petting?"happy":u.length?(c?.mood||"happy"):"sleepy";
-    $("stage").innerHTML=`${u.length?`<div class="bubble">${esc(d.name)} has ${u.length>1?u.length+" notes":"a note"} for you</div>`:""}${cat({coat:d.coat,mood,letter:!!u.length,eyes:petting?"closed":null})}<div class="hearts">${[0,1,2,3,4].map(i=>`<b class="${progress/NEED>i/5+0.001?"on":""}"></b>`).join("")}</div>`;
-    const svg=$("stage").querySelector("svg");if(u.length&&!petting)svg.classList.add("wiggle");if(petting)svg.classList.add("purr");
+    $("stage").innerHTML=`${u.length?`<div class="bubble">${esc(d.name)} has ${u.length>1?u.length+" notes":"a note"} for you</div>`:""}${cat({coat:d.coat,mood,letter:!!u.length,eyes:headpat?"joy":petting?"closed":null,blush:headpat})}<div class="hearts">${[0,1,2,3,4].map(i=>`<b class="${progress/NEED>i/5+0.001?"on":""}"></b>`).join("")}</div>`;
+    const svg=$("stage").querySelector("svg");if(headpat)svg.classList.add("headpat");else if(u.length&&!petting)svg.classList.add("wiggle");if(petting&&!headpat)svg.classList.add("purr");
     $("hint").textContent=u.length?`Stroke ${d.name} to get the note`:msgs().length?`${d.name} is napping. Pets are still welcome.`:`Waiting for ${d.name}'s first note…`;
     title();
   };
@@ -320,9 +329,9 @@ function petView(){
   };
   // petting: stroke (drag) across the cat, or tap a few times
   const st=$("stage");
-  st.addEventListener("pointerdown",e=>{if(!e.target.closest("svg"))return;petting=true;last=[e.clientX,e.clientY];progress+=120;st.setPointerCapture(e.pointerId);drawCat();fx(st,e,"h")});
-  st.addEventListener("pointermove",e=>{if(!petting||!last)return;const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];progress+=Math.hypot(dx,dy);
-    if(Date.now()-quiet>140){quiet=Date.now();fx(st,e,Math.random()<.3?"purr":"h")}
+  st.addEventListener("pointerdown",e=>{if(!e.target.closest("svg"))return;petting=true;last=[e.clientX,e.clientY];const h=onHead(e);progress+=h?240:120;st.setPointerCapture(e.pointerId);if(h)pat(e);else drawCat();fx(st,e,"h");if(progress>=NEED){petting=false;last=null;reveal()}});
+  st.addEventListener("pointermove",e=>{if(!petting||!last)return;const dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];const h=onHead(e);progress+=Math.hypot(dx,dy)*(h?2:1);if(h)pat(e);
+    if(Date.now()-quiet>140){quiet=Date.now();fx(st,e,h&&Math.random()<.35?"say":Math.random()<.3?"purr":"h")}
     st.querySelectorAll(".hearts b").forEach((b,i)=>b.classList.toggle("on",progress/NEED>i/5+0.001));
     if(progress>=NEED){petting=false;last=null;reveal()}});
   const up=()=>{if(!petting)return;petting=false;last=null;if(progress>=NEED)reveal();else drawCat()};
@@ -350,10 +359,18 @@ function petView(){
   }
 }
 
+const SOUNDS=["mrrp!","prrr","mew!","purr"];
+const onHead=e=>!!document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".head");
+// tap the head on any non-petting stage: a quick happy reaction
+function headTaps(stage,render){
+  let t;stage.addEventListener("pointerdown",e=>{if(!onHead(e))return;
+    stage.innerHTML=render({eyes:"joy",blush:true});stage.querySelector("svg")?.classList.add("headpat");
+    fx(stage,e,"say");fx(stage,e,"h");clearTimeout(t);t=setTimeout(()=>{stage.innerHTML=render({})},1000)});
+}
 function fx(stage,e,kind){
   if(!stage||reduce())return;
   const r=stage.getBoundingClientRect(),el=document.createElement("span");
-  el.className="fx"+(kind==="h"?" h":"");if(kind==="purr")el.textContent="purr";
+  el.className="fx"+(kind==="h"?" h":"");if(kind==="purr")el.textContent="purr";if(kind==="say")el.textContent=SOUNDS[Math.floor(Math.random()*SOUNDS.length)];
   const x=e?e.clientX-r.left:r.width/2+(Math.random()-.5)*120,y=e?e.clientY-r.top:r.height*.45;
   el.style.left=x-9+"px";el.style.top=y-20+"px";stage.appendChild(el);setTimeout(()=>el.remove(),1200);
 }
