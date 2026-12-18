@@ -7,3 +7,7 @@ Send little notes through a cat. One person is the cat and writes notes; the oth
 - Notes travel through [ntfy.sh](https://ntfy.sh), a free public relay (kept about 12 hours). The secret code in your link is the only thing protecting them, so keep it to cute stuff.
 
 Everything is one file, `index.html`, served by GitHub Pages.
+
+## Credits
+
+`mqtt.min.js` is [MQTT.js](https://github.com/mqttjs/MQTT.js) 5.18.0, MIT licence.

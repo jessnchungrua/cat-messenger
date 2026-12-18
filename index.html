@@ -151,10 +151,10 @@ button.st.fail{background:light-dark(#ffe2c4,#5a3519);color:light-dark(#9a3f0a,#
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="mqtt.min.js"></script>
 <script>
 {
 /* ---------- basics ---------- */
-const RELAY="https://ntfy.sh";
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem("catmsg-"+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("catmsg-"+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("catmsg-"+k)}catch{}}};
@@ -255,7 +255,7 @@ function cat({coat="black",mood="happy",letter=false,eyes=null,blush:bl=false}={
   </g>${zzz}</svg>`;
 }
 
-/* ---------- relay (ntfy.sh) ---------- */
+/* ---------- locking ---------- */
 let R=null;          // the open room
 async function seal(inner){
   if(R.v===1)return JSON.stringify({v:1,...inner});
@@ -281,53 +281,106 @@ async function unseal(raw){
   }
   return {p,fromCat};
 }
+/* ---------- relays ----------
+   Notes go out on every route at once and arrive from whichever works:
+   ntfy.sh plus two public MQTT brokers. They only ever carry locked (encrypted, signed) notes. */
+const RELAYS=window.__RELAYS||{ntfy:"https://ntfy.sh",mqtt:["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],mqttV:5};
+const KEEP=7*24*3600;   // brokers keep notes for 7 days
 let lastErr="";
-async function send(payload){
-  if(!R)return false;lastErr="";
-  const room=R,body=await seal({...payload,at:Date.now()});
-  for(let i=0;i<3;i++){
+const anyTrue=ps=>new Promise(res=>{let left=ps.length;if(!left)res(false);for(const p of ps)p.then(v=>{if(v)res(true);else if(!--left)res(false)},()=>{if(!--left)res(false)})});
+async function ntfyPost(room,body){
+  for(let i=0;i<2;i++){
     if(room!==R)return false;
-    try{const r=await fetch(`${RELAY}/${room.topic}`,{method:"POST",body});if(r.ok)return true;
+    try{const r=await fetch(`${RELAYS.ntfy}/${room.topic}`,{method:"POST",body});if(r.ok)return true;
       let t="";try{t=(await r.json()).error||""}catch{}lastErr=`relay said ${r.status}${t?": "+t:""}`;if(r.status===429){await sleep(3000);continue}}
-    catch(err){lastErr=navigator.onLine===false?"you're offline":"can't reach the relay (ntfy.sh). It may be blocked on this network."}
-    await sleep(1200*(i+1));
+    catch{}
+    await sleep(1500);
   }
   return false;
 }
+async function mqttPost(room,c,slot,body){
+  if(!c.connected){   // give a just-opened connection a moment, but don't queue onto a dead one
+    await new Promise(r=>{const t=setTimeout(r,3000);c.once("connect",()=>{clearTimeout(t);r()})});
+    if(!c.connected||room!==R)return false;
+  }
+  return new Promise(res=>{
+    const t=setTimeout(()=>res(false),8000);
+    try{c.publish(`catmsg/${room.topic}/${slot}`,body,{qos:1,retain:true,...(RELAYS.mqttV===5?{properties:{messageExpiryInterval:KEEP}}:{})},err=>{clearTimeout(t);res(!err)})}
+    catch{clearTimeout(t);res(false)}
+  });
+}
+async function send(payload){
+  if(!R)return false;lastErr="";
+  const room=R,body=await seal({...payload,at:Date.now()});
+  // one fixed slot per thing, so a retry replaces instead of piling up
+  const slot=hex(await sha(room.id+"|"+(payload.k==="name"?"name":payload.k+"|"+payload.id))).slice(0,20);
+  const routes=[ntfyPost(room,body),...(room.mq||[]).map(c=>mqttPost(room,c,slot,body))];
+  const ok=await anyTrue(routes);
+  if(!ok)lastErr=navigator.onLine===false?"you're offline":"couldn't reach any of the message relays. Check your internet, or try Wi-Fi/mobile data instead.";
+  return ok;
+}
 const seen=new Set();
-function handle(nid,raw){
-  if(!R||typeof raw!=="string")return;
-  if(nid){if(seen.has(nid))return;seen.add(nid)}
+function handle(raw){
+  if(!R||typeof raw!=="string"||!raw||seen.has(raw))return;
+  seen.add(raw);
   const room=R;
   room.q=(room.q||Promise.resolve()).then(async()=>{
     const r=await unseal(raw);if(!r||room!==R)return;
     const p=r.p;p.at=Math.min(Number(p.at)||Date.now(),Date.now());
-    try{room.onmsg?.(p,r.fromCat)}catch(err){console.error(err)}
+    try{
+      // a read/purr can arrive before its note (brokers replay in any order): hold it until the note shows up
+      if(room.onmsg?.(p,r.fromCat)==="orphan"){(room.orph[p.id]??=[]).push([p,r.fromCat]);return}
+      const held=room.orph[p.id];if(p.k==="msg"&&held){delete room.orph[p.id];for(const [q,f] of held)room.onmsg(q,f)}
+    }catch(err){console.error(err)}
   });
 }
-function setLive(on){if(!R)return;const c=$("conn");c.hidden=false;c.classList.toggle("on",on);c.classList.toggle("off",!on);c.querySelector("span").textContent=on?"Connected":"Reconnecting…";if(on&&!R.live)R.flush?.();R.live=on}
+function setLink(name,on){
+  if(!R)return;R.links[name]=on;
+  const live=Object.values(R.links).some(Boolean);
+  const c=$("conn");c.hidden=false;c.classList.toggle("on",live);c.classList.toggle("off",!live);c.querySelector("span").textContent=live?"Connected":"Reconnecting…";
+  if(live&&!R.live)setTimeout(()=>R?.flush?.(),300);
+  R.live=live;
+}
 async function poll(){
   const room=R;if(!room)return;
-  try{const r=await fetch(`${RELAY}/${room.topic}/json?poll=1&since=12h`);if(room!==R)return;
+  try{const r=await fetch(`${RELAYS.ntfy}/${room.topic}/json?poll=1&since=12h`);if(room!==R)return;
     if(!r.ok)throw 0;
-    for(const line of (await r.text()).split("\n"))if(line.trim()){try{const d=JSON.parse(line);if(d.event==="message"||d.message)handle(d.id,d.message)}catch{}}
-    setLive(true);room.flush?.();
-  }catch{if(room===R&&(!room.es||room.es.readyState!==1))setLive(false)}
+    for(const line of (await r.text()).split("\n"))if(line.trim()){try{const d=JSON.parse(line);if(d.event==="message"||d.message)handle(d.message)}catch{}}
+    setLink("ntfy",true);
+  }catch{if(room===R&&(!room.es||room.es.readyState!==1))setLink("ntfy",false)}
+  if(room===R&&room.live)room.flush?.();
 }
 function listen(){
   stop();
+  R.links={};R.orph=R.orph||{};
   try{
-    const es=new EventSource(`${RELAY}/${R.topic}/sse?since=12h`);R.es=es;
-    es.onopen=()=>setLive(true);
-    es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.event==="message"||d.message)handle(d.id,d.message)};
-    es.onerror=()=>setLive(false);
+    const es=new EventSource(`${RELAYS.ntfy}/${R.topic}/sse?since=12h`);R.es=es;
+    es.onopen=()=>setLink("ntfy",true);
+    es.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.event==="message"||d.message)handle(d.message)};
+    es.onerror=()=>setLink("ntfy",false);
   }catch{}
+  R.mq=[];
+  if(R.v===2&&window.mqtt)RELAYS.mqtt.forEach((url,i)=>{
+    try{
+      const room=R,name="mq"+i;
+      const c=mqtt.connect(url,{protocolVersion:RELAYS.mqttV,clientId:"cm_"+uid(16),clean:true,reconnectPeriod:5000,connectTimeout:10000,keepalive:45,resubscribe:true});
+      c.on("connect",()=>{if(room!==R)return;c.subscribe(`catmsg/${room.topic}/#`,{qos:1});setLink(name,true)});
+      c.on("message",(_t,buf)=>{if(room===R&&buf?.length)handle(td.decode(buf))});
+      c.on("close",()=>{if(room===R)setLink(name,false)});
+      c.on("offline",()=>{if(room===R)setLink(name,false)});
+      c.on("error",()=>{});
+      R.mq.push(c);
+    }catch{}
+  });
   poll();R.poll=setInterval(poll,20000);   // a slow poll as a safety net (some networks block streaming)
 }
-function stop(){if(!R)return;R.es?.close();R.es=null;clearInterval(R.poll);R.poll=null}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&R?.poll)poll()});
-addEventListener("online",()=>{if(R?.poll)poll()});
-addEventListener("offline",()=>{if(R?.poll)setLive(false)});
+function stop(){if(!R)return;R.es?.close();R.es=null;clearInterval(R.poll);R.poll=null;for(const c of R.mq||[]){try{c.end(true)}catch{}}R.mq=[]}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)recheck()});
+// trust each route's real state, not just the browser's online/offline guess
+const recheck=()=>{if(!R?.poll)return;(R.mq||[]).forEach((c,i)=>setLink("mq"+i,!!c.connected));poll();if(R.live)R.flush?.()};
+addEventListener("online",recheck);
+addEventListener("offline",()=>{if(R?.poll)setTimeout(recheck,50)});
+
 
 /* ---------- local storage ---------- */
 const load=()=>{const d=LS.get(R.store,null)||{};d.msgs=d.msgs&&typeof d.msgs==="object"?d.msgs:{};if(!COATS[d.coat])d.coat="black";if(R.role==="cat"&&!d.name)d.name="Jess";return d};
@@ -362,9 +415,9 @@ const ROOM=`<svg class="room" viewBox="0 0 800 600" preserveAspectRatio="xMidYMa
 </svg>`;
 const stageHTML=(inner,cls="")=>`<div class="stage ${cls}" id="stage">${ROOM}<div class="scene">${inner}</div></div>`;
 function setFine(){
-  $("fine").innerHTML=!R?`Notes are locked on your device before they travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a>, a free public relay that keeps them for about 12 hours. Only people with your link can unlock them.`
-    :R.v===2?`<span class="lock">🔒 Locked notes</span><br>Notes are locked before they leave this device, and only someone with your link can unlock them. Only the cat's link can send notes as the cat. They travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a> and are kept for about 12 hours.`
-    :`This cat uses an older, unlocked link: anyone with it could read the notes. Notes travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a> and are kept for about 12 hours.`;
+  $("fine").innerHTML=!R?`Notes are locked on your device before they travel through free public relays (ntfy.sh, EMQX and HiveMQ), which keep them for up to 7 days. Only people with your link can unlock them.`
+    :R.v===2?`<span class="lock">🔒 Locked notes</span><br>Notes are locked before they leave this device, and only someone with your link can unlock them. Only the cat's link can send notes as the cat. They travel through free public relays and are kept for up to 7 days.`
+    :`This cat uses an older, unlocked link, which only travels through ntfy.sh and may not send right now. Make a new cat for locked notes that go through more reliable routes.`;
 }
 
 /* ---------- little reactions ---------- */
@@ -510,6 +563,7 @@ function catView(){
       d.msgs[p.id]={id:p.id,text:String(p.text??"").slice(0,500),mood:MOODS[p.mood]?p.mood:"happy",at:p.at}}
     if(p.k==="name"&&fromCat&&R.v===2&&cleanName(p.name)&&cleanName(p.name)!==d.name&&p.at>(d.nameAt||0)){
       d.name=cleanName(p.name);d.nameAt=p.at;if(COATS[p.coat])d.coat=p.coat;save(d);remember(R.catH,"cat",d.name,d.coat);catView();return}
+    if((p.k==="read"||p.k==="purr")&&!d.msgs[p.id])return "orphan";
     if((p.k==="read"||p.k==="purr")&&d.msgs[p.id]){const m=d.msgs[p.id];
       if(p.k==="read"&&!m.read){m.read=p.at;if(fresh(p.at)){toast("Your note was read");happy(null,false)}}
       if(p.k==="purr"&&!m.purr){m.purr=p.at;m.read=m.read||p.at;if(fresh(p.at)){toast("Purr! They loved your note");fx(stage,null,"purr");happy(null,false)}}}
@@ -596,6 +650,7 @@ function petView(){
   };
   R.onmsg=(p,fromCat)=>{
     if((p.k==="msg"||p.k==="name")&&!fromCat)return;      // only the cat's own key can speak as the cat
+    if((p.k==="read"||p.k==="purr")&&!d.msgs[p.id])return "orphan";
     const newer=p.at>=(d.nameAt||0);
     if((p.k==="msg"||p.k==="name")&&newer){const n=cleanName(p.name);const renamed=n&&d.name&&n!==d.name;
       if(n){d.name=n;d.nameAt=p.at}if(COATS[p.coat])d.coat=p.coat;
