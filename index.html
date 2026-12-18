@@ -281,12 +281,15 @@ async function unseal(raw){
   }
   return {p,fromCat};
 }
+let lastErr="";
 async function send(payload){
-  if(!R)return false;
+  if(!R)return false;lastErr="";
   const room=R,body=await seal({...payload,at:Date.now()});
   for(let i=0;i<3;i++){
     if(room!==R)return false;
-    try{const r=await fetch(`${RELAY}/${room.topic}`,{method:"POST",body});if(r.ok)return true;if(r.status===429){await sleep(3000);continue}}catch{}
+    try{const r=await fetch(`${RELAY}/${room.topic}`,{method:"POST",body});if(r.ok)return true;
+      let t="";try{t=(await r.json()).error||""}catch{}lastErr=`relay said ${r.status}${t?": "+t:""}`;if(r.status===429){await sleep(3000);continue}}
+    catch(err){lastErr=navigator.onLine===false?"you're offline":"can't reach the relay (ntfy.sh). It may be blocked on this network."}
     await sleep(1200*(i+1));
   }
   return false;
@@ -430,7 +433,7 @@ function catView(){
   for(const m of Object.values(d.msgs))if(m.sending){m.sending=false;m.failed=true}   // page closed mid-send
   let mood=MOODS[LS.get("mood","happy")]?LS.get("mood","happy"):"happy";
   const list=()=>Object.values(d.msgs).sort((a,b)=>b.at-a.at);
-  const status=m=>m.purr?`<span class="st purr">Purred back ♥ ${esc(time(m.purr))}</span>`:m.read?`<span class="st read">Petted and read · ${esc(time(m.read))}</span>`:m.failed?`<button type="button" class="st fail" data-retry="${esc(m.id)}">Not sent · tap to retry</button>`:m.sending?`<span class="st">Sending…</span>`:`<span class="st">Waiting for pets</span>`;
+  const status=m=>m.purr?`<span class="st purr">Purred back ♥ ${esc(time(m.purr))}</span>`:m.read?`<span class="st read">Petted and read · ${esc(time(m.read))}</span>`:m.failed?`<button type="button" class="st fail" data-retry="${esc(m.id)}">Not sent · tap to retry</button>${m.err?`<small>${esc(m.err)}</small>`:""}`:m.sending?`<span class="st">Sending…</span>`:`<span class="st">Waiting for pets</span>`;
   const friend=linkFor(R.petH);
   $("app").innerHTML=`<div class="grid">
    <div class="col">
@@ -451,6 +454,7 @@ function catView(){
        <div class="card">
          <label for="msg">What should ${esc(d.name)} say? <span class="count" id="cnt"></span></label>
          <textarea id="msg" maxlength="500" placeholder="miss you, dinner at 7?" enterkeyhint="send"></textarea>
+         <small class="mute" style="display:block;margin-top:4px;font-size:12px">Enter sends · Shift+Enter for a new line</small>
          <span class="label" id="moodL">${esc(d.name)} is feeling</span>
          <div class="chips" id="moods" role="radiogroup" aria-labelledby="moodL">${Object.entries(MOODS).map(([k,v])=>`<button type="button" role="radio" aria-checked="${k===mood}" data-mood="${k}" class="${k===mood?"on":""}">${v}</button>`).join("")}</div>
          <div class="row"><button id="send" type="button">Send with ${esc(d.name)}</button></div>
@@ -469,7 +473,7 @@ function catView(){
     m.failed=false;m.sending=true;d.msgs[m.id]=m;save(d);drawSent();
     const ok=await send({k:"msg",id:m.id,text:m.text,mood:m.mood,name:d.name,coat:d.coat});
     m.sending=false;if(!d.msgs[m.id])return;
-    if(!ok){m.failed=true;save(d);drawSent();toast("Couldn't send. It'll retry when you're back online.")}else{save(d);drawSent();toast(`${d.name} is on the way`)}
+    if(!ok){m.failed=true;m.err=lastErr;save(d);drawSent();toast(`Couldn't send: ${lastErr||"unknown error"}. It'll retry automatically.`)}else{save(d);drawSent();toast(`${d.name} is on the way`)}
   };
   $("send").onclick=()=>{
     const text=$("msg").value.trim();if(!text){$("msg").focus();toast(`Write something for ${d.name} to carry`);return}
@@ -478,7 +482,7 @@ function catView(){
   };
   $("msg").value=LS.get("draft-"+R.id,"");cnt();
   $("msg").oninput=e=>{LS.set("draft-"+R.id,e.target.value);cnt()};
-  $("msg").onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();$("send").click()}};
+  $("msg").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$("send").click()}};
   $("sent").onclick=e=>{const b=e.target.closest("[data-retry]");const m=b&&d.msgs[b.dataset.retry];if(m?.failed)go(m)};
   const copy=async(text,ok)=>{try{await navigator.clipboard.writeText(text);toast(ok)}catch{$("fl").focus();$("fl").select();toast("Select the link and copy it")}};
   $("copy").onclick=()=>copy(friend,"Link copied. Send it to your friend.");
