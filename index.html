@@ -60,7 +60,7 @@ label,.label{font-weight:800;display:block;margin:14px 0 6px}
 .coat{width:44px;height:44px;padding:0!important;border-radius:50%!important;border:3px solid var(--line)!important}
 .coat.on{border-color:var(--ink)!important;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)!important}
 .stage{position:relative;display:grid;place-items:center;min-height:min(66vh,520px);border-radius:28px;overflow:hidden;padding:52px 12px 48px;
-  background:radial-gradient(ellipse at 50% 60%,light-dark(#fff3,#f6c48c1f),transparent 65%),radial-gradient(circle at 30% 20%,var(--speck) 0 1px,transparent 1.6px) 0 0/19px 19px,radial-gradient(circle at 60% 70%,var(--speck) 0 1px,transparent 1.6px) 0 0/27px 27px,var(--bg2);
+  background:var(--bg2);
   touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 0 0 2px var(--line)}
 .scene{display:contents}
 .stage svg.cat{width:min(86%,370px);height:auto;cursor:grab;overflow:visible;touch-action:none;color:var(--ink)}
@@ -69,8 +69,8 @@ label,.label{font-weight:800;display:block;margin:14px 0 6px}
 @media(max-width:760px){.stage{min-height:min(58vh,480px)}.stage.small{min-height:220px}.stage.small svg.cat{width:min(52%,190px)}}
 .bubble{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 16px;font-weight:800;box-shadow:0 6px 18px #0002;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;z-index:1}
 .bubble:after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--card);border-bottom:0}
-.hearts{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:8px;pointer-events:none}
-.hearts b{width:22px;height:20px;background:light-dark(#9a6a3a45,#f6e7d338);clip-path:path("M11 19 C-6 8 2 -3 11 5 C20 -3 28 8 11 19Z");transition:background .2s,transform .2s}
+.hearts{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;gap:7px;pointer-events:none;background:var(--card);border-radius:999px;padding:7px 12px 5px;box-shadow:0 4px 12px #0002}
+.hearts b{width:20px;height:18px;background:light-dark(#9a6a3a45,#f6e7d338);clip-path:path("M11 19 C-6 8 2 -3 11 5 C20 -3 28 8 11 19Z");transition:background .2s,transform .2s}
 .hearts b.on{background:var(--heart);transform:scale(1.12)}
 .fx{position:absolute;pointer-events:none;font:600 20px Fredoka,sans-serif;color:var(--heart);animation:up 1.1s ease-out forwards;z-index:2;white-space:nowrap;text-shadow:0 1px 0 var(--bg2)}
 .fx.h{width:18px;height:16px;background:var(--heart);clip-path:path("M9 15 C-5 6 2 -3 9 4 C16 -3 23 6 9 15Z")}
@@ -124,6 +124,19 @@ button.st.fail{background:light-dark(#ffe2c4,#5a3519);color:light-dark(#9a3f0a,#
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .center{text-align:center}
 .narrow{max-width:520px;margin:20px auto}
+/* the cat's room behind every stage */
+.room{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.stage>.scene>*{position:relative;z-index:1}.stage .bubble,.stage .hearts{position:absolute}
+.room .rw{fill:light-dark(#f7dcb3,#4a3627)}.room .rs{fill:light-dark(#eccb9b,#43301f)}
+.room .rb{fill:light-dark(#c98a52,#2c1f16)}.room .rf{fill:light-dark(#d9a46b,#36271b)}.room .rfl{stroke:light-dark(#c48a50,#2b1e15)}
+.room .rg{fill:light-dark(#e8556d,#a8394d)}.room .rgs{fill:none;stroke:light-dark(#fff3e6,#e8a0ad);opacity:.7}
+.room .win{fill:light-dark(#fff8ee,#5b4331)}.room .sky{fill:light-dark(#bfe3f0,#1c2340)}.room .cld{fill:#fff}.room .sun{fill:#ffd36b}
+.room .moon{fill:#fbe7a6}.room .star{fill:#fbe7a6}.room .cur{fill:light-dark(#7fbfa0,#3f6f5b)}.room .cur2{fill:light-dark(#6aa98b,#355e4d)}
+.room .fr{fill:light-dark(#9a6a3a,#2c1f16)}.room .art{fill:light-dark(#fff3e1,#d9c3a2)}.room .fish{fill:light-dark(#e58a3a,#c8752c)}
+.room .pot{fill:light-dark(#c25e1a,#8f4515)}.room .leaf{fill:light-dark(#5e9e6e,#3e7350)}.room .yarn{fill:light-dark(#8f7fd0,#6b5cae)}.room .yl{stroke:light-dark(#c7bdf0,#9d90da);fill:none}
+.room .bowl{fill:light-dark(#4f8fbf,#3a6c92)}.room .kib{fill:#9a5a2a}
+.room .night{display:none}
+@media(prefers-color-scheme:dark){.room .day{display:none}.room .night{display:inline}}
 @media(prefers-reduced-motion:reduce){*,.tail,.cat.purr,.cat.wiggle .head,.cat.headpat .head,.cat.headpat .ear,.fx,.note,.dot.off i{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -319,7 +332,32 @@ const save=d=>LS.set(R.store,d);
 function rooms(){return LS.get("rooms",[]).map(r=>({...r,h:r.h||(r.code&&r.code+"/"+r.role)})).filter(r=>r.h)}
 function remember(h,role,name,coat){const r=rooms().filter(x=>x.h!==h);r.unshift({h,role,name:name||"",coat:coat||"black"});LS.set("rooms",r.slice(0,12))}
 const linkFor=h=>location.origin+location.pathname+"#"+h;
-const stageHTML=(inner,cls="")=>`<div class="stage ${cls}" id="stage"><div class="scene">${inner}</div></div>`;
+const ROOM=`<svg class="room" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect class="rw" width="800" height="440"/>
+  ${Array.from({length:20},(_,i)=>`<rect class="rs" x="${i*40+14}" y="0" width="12" height="440"/>`).join("")}
+  <g transform="translate(190 140)">
+    <rect class="win" x="-10" y="-10" width="160" height="170" rx="14"/>
+    <rect class="sky" x="0" y="0" width="140" height="150" rx="8"/>
+    <g class="day"><circle class="sun" cx="102" cy="40" r="20"/><path class="cld" d="M20 92a16 16 0 0 1 28-12a20 20 0 0 1 36 8a12 12 0 0 1 0 22h-60a12 12 0 0 1-4-18z"/></g>
+    <g class="night"><circle class="moon" cx="100" cy="42" r="18"/><circle class="sky" cx="110" cy="34" r="15"/><circle class="star" cx="30" cy="30" r="3"/><circle class="star" cx="56" cy="70" r="2.2"/><circle class="star" cx="24" cy="108" r="2.6"/><circle class="star" cx="118" cy="104" r="2"/></g>
+    <rect class="win" x="66" y="0" width="8" height="150"/><rect class="win" x="0" y="71" width="140" height="8"/>
+    <path class="cur" d="M-22 -18h52c-6 50-4 120 10 190h-62z"/><path class="cur2" d="M162 -18h-52c6 50 4 120-10 190h62z"/>
+    <rect class="fr" x="-30" y="-24" width="200" height="10" rx="5"/>
+  </g>
+  <g transform="translate(500 170)">
+    <rect class="fr" x="0" y="0" width="104" height="84" rx="8"/><rect class="art" x="9" y="9" width="86" height="66" rx="4"/>
+    <path class="fish" d="M28 42c12-16 34-16 44 0c-10 16-32 16-44 0zm44 0l14-11v22z"/><circle cx="38" cy="39" r="3" fill="#2b1c12"/>
+  </g>
+  <rect class="rb" y="428" width="800" height="16"/>
+  <rect class="rf" y="444" width="800" height="156"/>
+  <path class="rfl" stroke-width="3" d="M0 490h800M0 545h800M120 444v46M360 444v46M600 444v46M240 490v55M480 490v55M720 490v55M80 545v55M330 545v55M570 545v55"/>
+  <ellipse class="rg" cx="400" cy="538" rx="240" ry="54"/>
+  <ellipse class="rgs" cx="400" cy="538" rx="210" ry="40" stroke-width="5" stroke-dasharray="14 12"/>
+  <g transform="translate(205 470)"><circle class="yarn" r="24"/><path class="yl" stroke-width="3" d="M-18-12c14 6 26 18 30 32M-22 4c14 0 28 8 34 18M-6-23c10 10 20 26 22 40"/><path class="yl" stroke-width="3" d="M20 14c20 10 30 6 44 16"/></g>
+  <g transform="translate(590 478)"><path class="kib" d="M-26-6c8-10 44-10 52 0z"/><path class="bowl" d="M-36-6h72l-8 22h-56z"/></g>
+  <g transform="translate(660 440)"><path class="leaf" d="M0-20c-30-30-50-60-34-90c10 30 26 50 34 90zM0-20c4-40 14-80 40-100c4 40-12 70-40 100zM0-20c-14-30-6-60 0-74c10 20 10 50 0 74z"/><path class="pot" d="M-26-22h52l-8 44h-36z"/></g>
+</svg>`;
+const stageHTML=(inner,cls="")=>`<div class="stage ${cls}" id="stage">${ROOM}<div class="scene">${inner}</div></div>`;
 function setFine(){
   $("fine").innerHTML=!R?`Notes are locked on your device before they travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a>, a free public relay that keeps them for about 12 hours. Only people with your link can unlock them.`
     :R.v===2?`<span class="lock">🔒 Locked notes</span><br>Notes are locked before they leave this device, and only someone with your link can unlock them. Only the cat's link can send notes as the cat. They travel through <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a> and are kept for about 12 hours.`
