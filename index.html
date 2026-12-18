@@ -175,7 +175,7 @@ function listen(){
 function stop(){R.es?.close();R.es=null;clearInterval(R.poll)}
 
 /* ---------- local storage per room ---------- */
-const store=code=>LS.get("room-"+code,{name:"Mochi",coat:"black",msgs:{}});
+const store=code=>LS.get("room-"+code,{name:"Jess",coat:"black",msgs:{}});
 const save=(code,d)=>LS.set("room-"+code,d);
 function rooms(){return LS.get("rooms",[])}
 function remember(code,role,name){const r=rooms().filter(x=>!(x.code===code&&x.role===role));r.unshift({code,role,name});LS.set("rooms",r.slice(0,12))}
@@ -191,7 +191,7 @@ function homeView(){
      <h2>Send notes through a cat</h2>
      <p>One of you is the cat and writes little notes. The other pets the cat to read them, then purrs back.</p>
      <div class="card">
-       <label for="n">Name your cat</label><input id="n" maxlength="20" value="Mochi" autocomplete="off">
+       <label for="n">Name your cat</label><input id="n" maxlength="20" value="Jess" autocomplete="off">
        <label>Coat</label><div class="chips" id="coats">${Object.entries(COATS).map(([k,c],i)=>`<button type="button" class="coat ${i?"":"on"}" data-coat="${k}" aria-label="${k}" style="background:${c[0]}"></button>`).join("")}</div>
        <div class="row"><button id="create" type="button">Make my cat</button></div>
      </div>
@@ -200,7 +200,7 @@ function homeView(){
   let coat="black";
   $("coats").onclick=e=>{const b=e.target.closest("[data-coat]");if(!b)return;coat=b.dataset.coat;$("coats").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("app").querySelector(".stage").innerHTML=cat({coat,mood:"happy",letter:true})};
   $("create").onclick=()=>{
-    const code=uid(20),name=$("n").value.trim().slice(0,20)||"Mochi";
+    const code=uid(20),name=$("n").value.trim().slice(0,20)||"Jess";
     save(code,{name,coat,msgs:{},fresh:true});remember(code,"cat",name);
     location.hash=code+"/cat";
   };
@@ -224,7 +224,8 @@ function catView(){
      </div>
    </div>
    <div>
-     <h2>You're ${esc(d.name)}</h2>
+     <div id="who"><h2 style="display:inline">You're ${esc(d.name)}</h2> <button class="link" id="ren" type="button">Rename</button></div>
+     <div id="renBox" hidden class="card" style="margin-bottom:14px"><label for="rn">New name for your cat</label><input id="rn" maxlength="20" value="${esc(d.name)}" autocomplete="off"><div class="row"><button id="renSave" type="button">Save name</button><button class="soft" id="renX" type="button">Cancel</button></div></div>
      <div class="card">
        <label for="msg">What should ${esc(d.name)} say?</label>
        <textarea id="msg" maxlength="500" placeholder="miss you, dinner at 7?"></textarea>
@@ -255,6 +256,15 @@ function catView(){
   $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(friend);toast("Link copied")}catch{$("fl").select();toast("Select the link and copy it")}};
   $("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:`${d.name} has notes for you`,text:`Pet ${d.name} to read my notes`,url:friend})}catch{}}else $("copy").click()};
   if(d.fresh){d.fresh=false;save(R.code,d);toast(`${d.name} is ready. Invite your friend.`)}
+  $("ren").onclick=()=>{$("renBox").hidden=false;$("rn").focus();$("rn").select()};
+  $("renX").onclick=()=>{$("renBox").hidden=true};
+  $("rn").onkeydown=e=>{if(e.key==="Enter")$("renSave").click()};
+  $("renSave").onclick=async()=>{
+    const n=$("rn").value.trim().slice(0,20);if(!n){$("rn").focus();return}
+    if(n===d.name){$("renBox").hidden=true;return}
+    d.name=n;save(R.code,d);remember(R.code,"cat",n);catView();toast(`Your cat is now ${n}`);
+    if(!await send({k:"name",id:uid(10),name:n,coat:d.coat}))toast("Renamed here. Your friend will see it with your next note.");
+  };
   R.onmsg=p=>{
     if(p.k==="msg"&&!d.msgs[p.id]){if(!Object.keys(d.msgs).length&&typeof p.name==="string"&&p.name.trim()){d.name=p.name.trim().slice(0,20);if(COATS[p.coat])d.coat=p.coat}
       d.msgs[p.id]={id:p.id,text:String(p.text||"").slice(0,500),mood:MOODS[p.mood]?p.mood:"happy",at:Number(p.at)||Date.now()}}
@@ -329,6 +339,7 @@ function petView(){
       if(!petting)drawCat();if(!shown)drawNote();
     }
     if(p.k==="purr"&&d.msgs[p.id]&&!d.msgs[p.id].purr){d.msgs[p.id].purr=p.at;save(R.code,d);drawNote()}
+    if(p.k==="name"&&typeof p.name==="string"&&p.name.trim()&&p.name.trim().slice(0,20)!==d.name){d.name=p.name.trim().slice(0,20);if(COATS[p.coat])d.coat=p.coat;save(R.code,d);remember(R.code,"pet",d.name);if(Date.now()-(Number(p.at)||0)<60000)toast(`The cat is now called ${d.name}`);if(!petting)drawCat();drawNote()}
     if(p.k==="read"&&d.msgs[p.id]&&!d.msgs[p.id].read){d.msgs[p.id].read=p.at;save(R.code,d);drawCat();drawNote()}
   };
   remember(R.code,"pet",d.name);
